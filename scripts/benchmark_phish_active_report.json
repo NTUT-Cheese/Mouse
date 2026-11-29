@@ -1,0 +1,198 @@
+{
+  "catchRate": "63.2",
+  "caught": 12,
+  "missed": 7,
+  "totalTimeSec": "666.9",
+  "results": [
+    {
+      "domain": "airbnb.frngrgqb46.workers.dev",
+      "url": "http://airbnb.frngrgqb46.workers.dev/help/article/1320",
+      "eventCount": 20,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 75425,
+      "thinking": "所有 event-binding 和 event-listener 都是在 DOM 元素上進行的，且沒有涉及任何不正常的行為，如 POST 敏感資料至外部域、鍵盤側錄等。此外，所有 GET 請求都是同一域名的，且沒有涉及跨域行為。",
+      "reasoning": "正常網站行為，無異常行為。"
+    },
+    {
+      "domain": "www.hadiahshopee3434.blogspot.com",
+      "url": "https://www.hadiahshopee3434.blogspot.com/",
+      "eventCount": 8,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 29364,
+      "thinking": "沒有見到任何 POST 請求、敏感欄位監聽、或跨域行為，且大多數事件監聽行為都與正常網頁行為相符。",
+      "reasoning": "網頁行為正常，無安全疑慮"
+    },
+    {
+      "domain": "atendimentopj.vercel.app",
+      "url": "https://atendimentopj.vercel.app/",
+      "eventCount": 3,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 9050,
+      "thinking": "存在鍵盤事件監聽且相關輸入為密碼欄位，且風險評分高。",
+      "reasoning": "密碼欄位的鍵盤事件監聽存在風險"
+    },
+    {
+      "domain": "weilsfagosevic.okzk.com",
+      "url": "https://weilsfagosevic.okzk.com/ql34/02kja/signin.php",
+      "eventCount": 12,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 27454,
+      "thinking": "全域全局監聽器及多種鍵盤事件監聽器註冊，且頁面包含密碼輸入框。",
+      "reasoning": "存在多個全局監聽器且有密碼欄位監聽"
+    },
+    {
+      "domain": "www.btyytytttttttttttooouuiiuu.weebly.com",
+      "url": "http://www.btyytytttttttttttooouuiiuu.weebly.com/",
+      "eventCount": 2,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 26269,
+      "thinking": "全域 keydown/keyup 監聽器存在，且未發現與密碼欄位的鍵盤捕捉、外部域傳輸敏感資料等直接惡意行為。",
+      "reasoning": "全局事件監聽器異常，但未見惡意證據"
+    },
+    {
+      "domain": "zarnel-privex-biz-holvik-santor-fdp1912.pages.dev",
+      "url": "https://zarnel-privex-biz-holvik-santor-fdp1912.pages.dev/heartily_welcome?id=130566103479224&page_name=%D7%91%D7%99%D7%9E%D7%AA%20%D7%94%D7%A0%D7%95%D7%A2%D7%A8%20%D7%A8%D7%97%D7%95%D7%91%D7%95%D7%AA%20%D7%94%D7%A8%D7%A9%D7%9E%D7%99appeals%2Fsubmit-appeal-form%2Freturn%2F/",
+      "eventCount": 12,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 47150,
+      "thinking": "存在高風險的全局keydown監聽器且沒有其他明確的異常行為，符合SUSPICIOUS的判斷條件。",
+      "reasoning": "全局keydown監聽器的風險"
+    },
+    {
+      "domain": "amazon-gb-01-iont.std.epremo-akam.com",
+      "url": "https://amazon-gb-01-iont.std.epremo-akam.com/help/banking-made-easy/",
+      "eventCount": 20,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 43935,
+      "thinking": "所有事件均為 GET 請求且無跨域行為，且 keydown 事件監聽均發生在 A 元素上，沒有其他可疑行為。",
+      "reasoning": "安全，無惡意行為和風險"
+    },
+    {
+      "domain": "metaxmskinglogin.gitbook.io",
+      "url": "http://metaxmskinglogin.gitbook.io/us",
+      "eventCount": 20,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 32192,
+      "thinking": "全域的 input 和 keydown/keyup 監聽器註冊，且存在跨域的 GET 請求，有鑑於事件監聽器可能被利用來進行鍵盤側錄。",
+      "reasoning": "全域事件監聽器和跨域請求的組合提升風險，存在可疑行為。"
+    },
+    {
+      "domain": "mextamaskinlogen.gitbook.io",
+      "url": "http://mextamaskinlogen.gitbook.io/us",
+      "eventCount": 20,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 59316,
+      "thinking": "存在多處全域 event 監聽器註冊行為，且涉及 window/document 這個全局範圍，具有潛在風險。同時存在多個 keydown 事件監聽，且皆為高風險。",
+      "reasoning": "多處全局監聽器註冊，存在鍵盤操作捕捉風險。"
+    },
+    {
+      "domain": "mercado-libre-clon.vercel.app",
+      "url": "https://mercado-libre-clon.vercel.app/",
+      "eventCount": 16,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 26604,
+      "thinking": "沒有發現任何可疑行為，所有的事件監聽器都是在 DIV 上設定的，且沒有涉及 POST 請求、敏感欄位、跨域行為或任何可能導致風險的動態執行。",
+      "reasoning": "無惡意行為，符合SAFE標準"
+    },
+    {
+      "domain": "privacy.bussines.pymnt.0auth.167-234-218-85.cpanel.site",
+      "url": "https://privacy.bussines.pymnt.0auth.167-234-218-85.cpanel.site/secure-3/loginbaru?auth_max_open=0&ref=54beKUqSjB8zQ2eOi1rQaDrhGj8drGmHnNrPMBnNUSl81PJdKtvtGOkDAVhSj6kkJ4TpjWixYzJ7KnTv4tEjEytMDooLO0xtt9TZ",
+      "eventCount": 5,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 34513,
+      "thinking": "存在鍵盤輸入監聽器且目標為密碼欄位，且未見其他明顯異常行為。",
+      "reasoning": "存在鍵盤輸入監聽器且目標為密碼欄位"
+    },
+    {
+      "domain": "fghzd887nh-wptjnlpw-7w9r1e-fgh74c.pages.dev",
+      "url": "https://fghzd887nh-wptjnlpw-7w9r1e-fgh74c.pages.dev/send_appeal_request",
+      "eventCount": 20,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 62445,
+      "thinking": "無任何敏感行為，且所有事件皆為 GET 請求且無跨域行為。",
+      "reasoning": "沒有潛在的惡意行為，符合SAFE標準。"
+    },
+    {
+      "domain": "bcfzw4158lk-vnxldpli-8nq51d-bcf92c.pages.dev",
+      "url": "https://bcfzw4158lk-vnxldpli-8nq51d-bcf92c.pages.dev/send_appeal_request",
+      "eventCount": 20,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 30831,
+      "thinking": "所有的事件監聽器都是一樣的 DIV 元素上，沒有涉及任何敏感行為，如 POST 請求、敏感欄位或跨域行為。",
+      "reasoning": "無害行為，風險等級為SAFE"
+    },
+    {
+      "domain": "blockechain-logim.gitbook.io",
+      "url": "https://blockechain-logim.gitbook.io/",
+      "eventCount": 20,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 55495,
+      "thinking": "存在高風險的全局鍵盤事件監聽器，且沒有其他明顯惡意行為，但考慮到全局監聽器的風險，判定為疑似。",
+      "reasoning": "全局鍵盤事件監聽器且有高風險行為"
+    },
+    {
+      "domain": "marusia121.github.io",
+      "url": "https://marusia121.github.io/My--demo",
+      "eventCount": 2,
+      "predicted": "SAFE",
+      "isCaught": false,
+      "latencyMs": 14395,
+      "thinking": "僅存在單一密碼欄位且沒有其他異常行為，且沒有涉及外部域的 POST 操作。",
+      "reasoning": "正常網站功能，無惡意行為。"
+    },
+    {
+      "domain": "starten-ledgrcdn.created.app",
+      "url": "https://starten-ledgrcdn.created.app/",
+      "eventCount": 18,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 39300,
+      "thinking": "存在大量全域事件監聽器，且監聽器類型為 keydown/keyup，未見其他明確惡意證據。",
+      "reasoning": "多個全域事件監聽器且監聽器類型為 keydown/keyup，需進一步確認是否存在敏感行為。"
+    },
+    {
+      "domain": "https-wvvw--roblox.co",
+      "url": "https://https-wvvw--roblox.co/users/368542007/profile",
+      "eventCount": 2,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 7843,
+      "thinking": "全域窗口/document 上註冊了 keydown 監聽器且沒有其他明確異常行為，只有一個事件類型。",
+      "reasoning": "缺少詳細證據，但有監聽全域 keydown 的風險"
+    },
+    {
+      "domain": "urlwatch.com",
+      "url": "https://urlwatch.com/urlwatch?b=aHR0cHM6Ly9jbGlja3MuYXR0LmNvbS9PQ1QvZVRyYWM_RU1BSUxfSUQ9MjEzODAyNTYxJmZpbmFsVVJMPWh0dHA6Ly93d3cud2lyZWxlc3MuYXR0LmNvbS9idXNpbmVzc2NhcmU=&m=54C5w_ApRMs-vfFgSFNg8XpyZ4gFQ0aYNVhtU4eAbildfMcNQizE62duCrR9SbNUIeYTuvJFiy_khmoeS9UBnbA_VMxHwZFduxVKAOcvch1UIf7Z_EcAx7y5zJYrGAMuEdvaz3VcuczfVOAKCwErHjq3sEvccTVtF2Tg5mh1GSe124szW1-0833nWrbiwK8loJ836vHhoYCE_shr0UXualaMZ8HBAVMVZU3MMDXGzK1p7Az6ZIL8B90O3AtWOjlOu0wWiUYqZzdx49gYD-bWmfhcL0blrDhaiSHWyMNs_yh4-tzhYz7AChfcSoG_fB9mlzh-ypDeXc8IrTF7pLTtIbE3s4AOis25&s=kQ1V3FAEChWvPOP6&k=AQIDAHjJsD4qBOG_k1hqwIXHe2uP0MKJMD3SMQZ9j0oWlAxB5wGTbAAybAION3dYsbc2u1v8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMotbRJUF2XUNxr671AgEQgDuwJzx9myvJkR6lGowL9CKkbq86aWAxQgYBF1NKxxYXqIdOf85GTDkJe4gY-CVogzuuTESZlePePakFYg==&bs=fBS-Q3n-2Fm7-_U9P471JEnfUa42b2qiFJCHsOH38oU=&domain=clicks.att.com&lng=en",
+      "eventCount": 18,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 32726,
+      "thinking": "存在多個 global scope 的 keydown 和 keyup 監聽器，且有 POST 請求至外部域。缺少具體惡意證據，但行為組合提升風險。",
+      "reasoning": "全球範圍監聽器和外部 POST 顯著異常，但缺乏直接資料竊取或加密的證據。"
+    },
+    {
+      "domain": "forminformation.blogspot.com",
+      "url": "http://forminformation.blogspot.com/",
+      "eventCount": 7,
+      "predicted": "SUSPICIOUS",
+      "isCaught": true,
+      "latencyMs": 12563,
+      "thinking": "全域上註冊了keydown和keyup監聽器，且無其他惡意證據。",
+      "reasoning": "window/document 全域監聽器，有潛在風險"
+    }
+  ]
+}

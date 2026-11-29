@@ -29,6 +29,8 @@ export const MSG_ACTION = {
   LLM_STATUS_UPDATED: 'llm-status-updated',
   /** Background → Sidebar: 手動觸發 LLM 診斷（測試用） */
   TRIGGER_LLM_TEST: 'trigger-llm-test',
+  /** Background → Sidebar: LLM 串流片段推送 */
+  LLM_STREAM_CHUNK: 'llm-stream-chunk',
   /** Background → Sidebar: LLM 診斷逾時通知 */
   LLM_TIMEOUT: 'llm-timeout',
 } as const;
@@ -145,11 +147,11 @@ export const OLLAMA_API_URL = 'http://localhost:11434/api/generate';
 /** 預設使用的本地 LLM 模型名稱 */
 export const OLLAMA_MODEL = 'qwen2.5:3b';
 
-/** LLM 診斷請求逾時時間（毫秒） */
-export const LLM_TIMEOUT_MS = 10000;
+/** LLM 診斷請求逾時時間（毫秒）— 放寬至 60 秒供深度推論與串流 */
+export const LLM_TIMEOUT_MS = 60000;
 
 /** LLM 診斷請求冷卻時間（毫秒） */
-export const LLM_COOLDOWN_MS = 15000;
+export const LLM_COOLDOWN_MS = 5000;
 
 /** Storage 中動態白名單的 key 名稱 */
 export const STORAGE_KEY_DYNAMIC_WHITELIST = 'mouse_dynamic_whitelist';

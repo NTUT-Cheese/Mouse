@@ -21,6 +21,7 @@ const currentDomain = ref<string>('');
 const llmVerdict = ref<LLMDiagnosisResult | null>(null);
 const isAnalyzing = ref(false);
 const llmTimeout = ref<string | null>(null);
+const streamingText = ref<string>('');
 
 async function toggleInspector() {
   isInspectorActive.value = !isInspectorActive.value;
@@ -96,22 +97,32 @@ function handleMessage(message: any) {
     expandedCards.value.clear();
     llmVerdict.value = null;
     isAnalyzing.value = false;
+    streamingText.value = '';
     llmTimeout.value = null;
+  } else if (message.action === 'llm-analyzing') {
+    // background 廣播「分析開始中」狀態
+    isAnalyzing.value = true;
+    streamingText.value = '';
+    llmTimeout.value = null;
+  } else if (message.action === MSG_ACTION.LLM_STREAM_CHUNK) {
+    // 收到即時串流 Token
+    if (message.tabId && currentTabId.value && message.tabId !== currentTabId.value) return;
+    isAnalyzing.value = true;
+    llmTimeout.value = null;
+    streamingText.value = message.accumulated || (streamingText.value + (message.chunk || ''));
   } else if (message.action === MSG_ACTION.LLM_STATUS_UPDATED) {
-    // 收到 LLM 診斷結果
+    // 收到 LLM 最終診斷結果
     isAnalyzing.value = false;
+    streamingText.value = '';
     llmTimeout.value = null;
     if (message.verdict) {
       llmVerdict.value = message.verdict as LLMDiagnosisResult;
     }
-  } else if (message.action === 'llm-analyzing') {
-    // background 廣播「分析開始中」狀態
-    isAnalyzing.value = true;
-    llmTimeout.value = null;
   } else if (message.action === MSG_ACTION.LLM_TIMEOUT) {
     // 收到逾時通知：確認網域與當前顯示一致
     if (message.domain && currentDomain.value && message.domain !== currentDomain.value) return;
     isAnalyzing.value = false;
+    streamingText.value = '';
     llmTimeout.value = message.error || 'Ollama 逾時未回應';
   }
 }
@@ -200,6 +211,7 @@ const filteredBehaviors = computed(() => {
     :thinking="llmVerdict?.thinking"
     :reasoning="llmVerdict?.reasoning"
     :is-analyzing="isAnalyzing"
+    :streaming-text="streamingText"
   />
   <CategoryFilter v-model:selected="selectedCategory" />
 

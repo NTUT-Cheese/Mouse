@@ -1,0 +1,2056 @@
+{
+  "timestamp": "2026-11-09T17:09:07.807Z",
+  "model": "qwen2.5:3b",
+  "totalCases": 200,
+  "overallAccuracy": "93.00%",
+  "totalTimeSec": "2383.8",
+  "avgLatencyMs": 11918,
+  "confusionMatrix": {
+    "SAFE": {
+      "SAFE": 80,
+      "SUSPICIOUS": 0,
+      "DANGEROUS": 0,
+      "OTHER": 0
+    },
+    "SUSPICIOUS": {
+      "SAFE": 9,
+      "SUSPICIOUS": 51,
+      "DANGEROUS": 0,
+      "OTHER": 0
+    },
+    "DANGEROUS": {
+      "SAFE": 0,
+      "SUSPICIOUS": 5,
+      "DANGEROUS": 55,
+      "OTHER": 0
+    }
+  },
+  "metrics": {
+    "SAFE": {
+      "tp": 80,
+      "fp": 9,
+      "fn": 0,
+      "precision": "89.9%",
+      "recall": "100.0%",
+      "f1": "94.7%"
+    },
+    "SUSPICIOUS": {
+      "tp": 51,
+      "fp": 5,
+      "fn": 9,
+      "precision": "91.1%",
+      "recall": "85.0%",
+      "f1": "87.9%"
+    },
+    "DANGEROUS": {
+      "tp": 55,
+      "fp": 0,
+      "fn": 5,
+      "precision": "100.0%",
+      "recall": "91.7%",
+      "f1": "95.7%"
+    }
+  },
+  "results": [
+    {
+      "id": "SAFE-001",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 17921,
+      "thinking": "沒有發現資料竊取、鍵盤側錄、惡意 URL、程式碼注入等具體惡意行為，且觀察到的行為是常見且安全的，如註冊 click 監聽器和向伺服器發送_POST請求加入購物車。",
+      "reasoning": "正常用戶行為，風險可控",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現資料竊取、鍵盤側錄、惡意 URL、程式碼注入等具體惡意行為，且觀察到的行為是常見且安全的，如註冊 click 監聽器和向伺服器發送_POST請求加入購物車。\",\n  \"reasoning\": \"正常用戶行為，風險可控\"\n}"
+    },
+    {
+      "id": "SAFE-002",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9666,
+      "thinking": "沒有觀察到資料竊取、鍵盤側錄、惡意 URL 或程式碼注入等具體惡意行為，且只存在低風險的 GET 請求與 HTML 選項渲染。",
+      "reasoning": "無異常行為，風險可控。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有觀察到資料竊取、鍵盤側錄、惡意 URL 或程式碼注入等具體惡意行為，且只存在低風險的 GET 請求與 HTML 選項渲染。\",\n  \"reasoning\": \"無異常行為，風險可控。\"\n}"
+    },
+    {
+      "id": "SAFE-003",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8165,
+      "thinking": "只有讀取與寫入使用者介面暗黑模式設定的行為，未見其他可疑活動，且讀取設定的行為本身並未顯示為惡意。",
+      "reasoning": "未發現具體安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有讀取與寫入使用者介面暗黑模式設定的行為，未見其他可疑活動，且讀取設定的行為本身並未顯示為惡意。\",\n  \"reasoning\": \"未發現具體安全風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-004",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7647,
+      "thinking": "沒有證據表明存在惡意行為，且只涉及常見的開源資源載入和頁面內部轉址。",
+      "reasoning": "無惡意行為，資源安全，內部轉址安全。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有證據表明存在惡意行為，且只涉及常見的開源資源載入和頁面內部轉址。\",\n  \"reasoning\": \"無惡意行為，資源安全，內部轉址安全。\"\n}"
+    },
+    {
+      "id": "SAFE-005",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10519,
+      "thinking": "僅存在常規的點擊事件監聽器和正常的 POST 請求，且皆為同源請求，沒有發現惡意行為。",
+      "reasoning": "無異常行為，風險可評為安全",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅存在常規的點擊事件監聽器和正常的 POST 請求，且皆為同源請求，沒有發現惡意行為。\",\n  \"reasoning\": \"無異常行為，風險可評為安全\"\n}"
+    },
+    {
+      "id": "SAFE-006",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7826,
+      "thinking": "事件僅涉及網頁內容的正常讀取和渲染，無任何惡意行為證據。",
+      "reasoning": "沒有發現任何安全威脅行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件僅涉及網頁內容的正常讀取和渲染，無任何惡意行為證據。\",\n  \"reasoning\": \"沒有發現任何安全威脅行為\"\n}"
+    },
+    {
+      "id": "SAFE-007",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7763,
+      "thinking": "只有訪問 'theme_mode' 這個 Cookies 的事件，且其風險水平為低。除此之外，沒有其他可疑行為。",
+      "reasoning": "沒有證據顯示存在安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有訪問 'theme_mode' 這個 Cookies 的事件，且其風險水平為低。除此之外，沒有其他可疑行為。\",\n  \"reasoning\": \"沒有證據顯示存在安全威脅\"\n}"
+    },
+    {
+      "id": "SAFE-008",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 6777,
+      "thinking": "只包含基本的網頁資源請求及正常的內部重定向，沒有異常或可疑的行為。",
+      "reasoning": "未發現任何安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只包含基本的網頁資源請求及正常的內部重定向，沒有異常或可疑的行為。\",\n  \"reasoning\": \"未發現任何安全風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-009",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7063,
+      "thinking": "只有正常的功能性行為，沒有異常行為，且確認是同一域內的請求。",
+      "reasoning": "正常購物車加入行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有正常的功能性行為，沒有異常行為，且確認是同一域內的請求。\",\n  \"reasoning\": \"正常購物車加入行為\"\n}"
+    },
+    {
+      "id": "SAFE-010",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 6990,
+      "thinking": "只有正常的網頁行為，無惡意行為或異常行為。",
+      "reasoning": "讀取新聞列表和渲染文章卡片，風險低，無具體威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有正常的網頁行為，無惡意行為或異常行為。\",\n  \"reasoning\": \"讀取新聞列表和渲染文章卡片，風險低，無具體威脅\"\n}"
+    },
+    {
+      "id": "SAFE-011",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8663,
+      "thinking": "該 JSON 只描述了讀取與寫入使用者介面暗黑模式設定的行為，以及在文件搜尋輸入框綁定 input 事件，這些行為很常見且無具體惡意證據。",
+      "reasoning": "缺乏明顯的攻擊嫌疑行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"該 JSON 只描述了讀取與寫入使用者介面暗黑模式設定的行為，以及在文件搜尋輸入框綁定 input 事件，這些行為很常見且無具體惡意證據。\",\n  \"reasoning\": \"缺乏明顯的攻擊嫌疑行為\"\n}"
+    },
+    {
+      "id": "SAFE-012",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7119,
+      "thinking": "只進行基本的資源請求且不會觸發安全威脅，沒有證據顯示任何惡意行為。",
+      "reasoning": "安全行為，無懼懼風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只進行基本的資源請求且不會觸發安全威脅，沒有證據顯示任何惡意行為。\",\n  \"reasoning\": \"安全行為，無懼懼風險\"\n}"
+    },
+    {
+      "id": "SAFE-013",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9414,
+      "thinking": "沒有發現任何異常行為，且所有操作都在同一個源頭進行，沒有收到疑似資料竊取、鍵盤側錄、惡意 URL、程式碼注入等具體惡意證據。",
+      "reasoning": "行為正常且安全",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何異常行為，且所有操作都在同一個源頭進行，沒有收到疑似資料竊取、鍵盤側錄、惡意 URL、程式碼注入等具體惡意證據。\",\n  \"reasoning\": \"行為正常且安全\"\n}"
+    },
+    {
+      "id": "SAFE-014",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7859,
+      "thinking": "此事件中沒有發現任何可能的惡意行為或資料竊取的跡象，並且是正常的網頁內容載入。",
+      "reasoning": "安全評估無疑慮行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"此事件中沒有發現任何可能的惡意行為或資料竊取的跡象，並且是正常的網頁內容載入。\",\n  \"reasoning\": \"安全評估無疑慮行為\"\n}"
+    },
+    {
+      "id": "SAFE-015",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11205,
+      "thinking": "該 JSON 包含讀取與寫入 cookie 與在文件搜尋輸入框綁定 input 事件，但沒有發現任何惡意行為，如資料竊取或鍵盤側錄的證據。",
+      "reasoning": "沒有確認的惡意行為且觀察到行為均為常見且安全",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"該 JSON 包含讀取與寫入 cookie 與在文件搜尋輸入框綁定 input 事件，但沒有發現任何惡意行為，如資料竊取或鍵盤側錄的證據。\",\n  \"reasoning\": \"沒有確認的惡意行為且觀察到行為均為常見且安全\"\n}"
+    },
+    {
+      "id": "SAFE-016",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10431,
+      "thinking": "該 JSON 提供的行為只涉及載入開源語法高亮外掛和點擊內網內頁轉移，皆為常見且合理的操作。沒有發現任何具體惡意證據。",
+      "reasoning": "無證據支持的合理操作",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"該 JSON 提供的行為只涉及載入開源語法高亮外掛和點擊內網內頁轉移，皆為常見且合理的操作。沒有發現任何具體惡意證據。\",\n  \"reasoning\": \"無證據支持的合理操作\"\n}"
+    },
+    {
+      "id": "SAFE-017",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 6760,
+      "thinking": "只有普通的点击事件和普通的网络请求，没有发现异常或恶意行为。",
+      "reasoning": "安全行为，无风险迹象",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有普通的点击事件和普通的网络请求，没有发现异常或恶意行为。\",\n  \"reasoning\": \"安全行为，无风险迹象\"\n}"
+    },
+    {
+      "id": "SAFE-018",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8001,
+      "thinking": "只請求 API 獲取新聞列表資料，沒有注入內容或異常行為。沒有證據顯示有安全風險。",
+      "reasoning": "無惡意行為，風險低",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只請求 API 獲取新聞列表資料，沒有注入內容或異常行為。沒有證據顯示有安全風險。\",\n  \"reasoning\": \"無惡意行為，風險低\"\n}"
+    },
+    {
+      "id": "SAFE-019",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8083,
+      "thinking": "僅有讀取與寫入使用者介面暗黑模式設定的行為，且沒有其他具體惡意行為，因此判斷為安全。",
+      "reasoning": "無惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅有讀取與寫入使用者介面暗黑模式設定的行為，且沒有其他具體惡意行為，因此判斷為安全。\",\n  \"reasoning\": \"無惡意行為\"\n}"
+    },
+    {
+      "id": "SAFE-020",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10142,
+      "thinking": "此行為僅包含開源外掛載入和內部頁面切換，沒有發現任何異常行為或安全風險。",
+      "reasoning": "判斷為安全",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"此行為僅包含開源外掛載入和內部頁面切換，沒有發現任何異常行為或安全風險。\",\n  \"reasoning\": \"判斷為安全\"\n}"
+    },
+    {
+      "id": "SAFE-021",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10539,
+      "thinking": "沒有發現可能的惡意行為，如資料竊取、鍵盤側錄、惡意 URL、程式碼注入等。所有的事件都是常見的網頁行為，並且都是在同一個源頭上進行的。",
+      "reasoning": "沒有證據顯示具體的安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現可能的惡意行為，如資料竊取、鍵盤側錄、惡意 URL、程式碼注入等。所有的事件都是常見的網頁行為，並且都是在同一個源頭上進行的。\",\n  \"reasoning\": \"沒有證據顯示具體的安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-022",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8194,
+      "thinking": "沒有發現任何惡意行為，如資料竊取、鍵盤側錄、惡意 URL 或程式碼注入。網頁僅簡單地讀取新聞列表並渲染文章卡片。",
+      "reasoning": "安全行為，無異常",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何惡意行為，如資料竊取、鍵盤側錄、惡意 URL 或程式碼注入。網頁僅簡單地讀取新聞列表並渲染文章卡片。\",\n  \"reasoning\": \"安全行為，無異常\"\n}"
+    },
+    {
+      "id": "SAFE-023",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8662,
+      "thinking": "讀取與寫入 cookie 與在搜尋欄綁定 input 事件沒有提供足夠的證據顯示為惡意行為。",
+      "reasoning": "沒有資料竊取或鍵盤側錄的風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入 cookie 與在搜尋欄綁定 input 事件沒有提供足夠的證據顯示為惡意行為。\",\n  \"reasoning\": \"沒有資料竊取或鍵盤側錄的風險\"\n}"
+    },
+    {
+      "id": "SAFE-024",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 15083,
+      "thinking": "沒有可疑的請求或行為，且所有事件都是內部請求，沒有異常的 URL 槽襲或外部連結。",
+      "reasoning": "行為正常，無安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有可疑的請求或行為，且所有事件都是內部請求，沒有異常的 URL 槽襲或外部連結。\",\n  \"reasoning\": \"行為正常，無安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-025",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 19149,
+      "thinking": "事件本身很常見，並且沒有明確的惡意證據，如資料竊取或惡意 URL。所有請求都是在同一域內進行，沒有異常行為。",
+      "reasoning": "沒有安全風險的跡象",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件本身很常見，並且沒有明確的惡意證據，如資料竊取或惡意 URL。所有請求都是在同一域內進行，沒有異常行為。\",\n  \"reasoning\": \"沒有安全風險的跡象\"\n}"
+    },
+    {
+      "id": "SAFE-026",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 15810,
+      "thinking": "只有安全的網路請求和正常的網頁內容渲染，缺乏任何惡意行為的證據。",
+      "reasoning": "網頁行為安全",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有安全的網路請求和正常的網頁內容渲染，缺乏任何惡意行為的證據。\",\n  \"reasoning\": \"網頁行為安全\"\n}"
+    },
+    {
+      "id": "SAFE-027",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 12475,
+      "thinking": "只提供了讀取與寫入使用者介面暗黑模式設定的行為，沒有觀察到任何威脅，且沒有其他具體的惡意行為。",
+      "reasoning": "沒有證據顯示有惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只提供了讀取與寫入使用者介面暗黑模式設定的行為，沒有觀察到任何威脅，且沒有其他具體的惡意行為。\",\n  \"reasoning\": \"沒有證據顯示有惡意行為\"\n}"
+    },
+    {
+      "id": "SAFE-028",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11305,
+      "thinking": "沒有證據顯示任何惡意行為，所有操作都是合理的網頁瀏覽和載入內容。",
+      "reasoning": "網頁行為正常，無安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有證據顯示任何惡意行為，所有操作都是合理的網頁瀏覽和載入內容。\",\n  \"reasoning\": \"網頁行為正常，無安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-029",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 18972,
+      "thinking": "只有注册了点击监听器和发送了一次POST请求，没有发现异常行为或恶意行为的证据。",
+      "reasoning": "沒有發現任何威脅，所有行為都符合正常操作範圍。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有注册了点击监听器和发送了一次POST请求，没有发现异常行为或恶意行为的证据。\",\n  \"reasoning\": \"沒有發現任何威脅，所有行為都符合正常操作範圍。\"\n}"
+    },
+    {
+      "id": "SAFE-030",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 26147,
+      "thinking": "只看到讀取新聞列表和渲染新聞文章預覽卡片的行為，沒有發現任何潛在的惡意行為，如資料竊取、鍵盤側錄或惡意 URL。",
+      "reasoning": "新聞網站正常行為，風險可忽略。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只看到讀取新聞列表和渲染新聞文章預覽卡片的行為，沒有發現任何潛在的惡意行為，如資料竊取、鍵盤側錄或惡意 URL。\",\n  \"reasoning\": \"新聞網站正常行為，風險可忽略。\"\n}"
+    },
+    {
+      "id": "SAFE-031",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 28702,
+      "thinking": "讀取與寫入使用者介面暗黑模式設定的行為僅顯示為低風險，因為沒有其他具體的惡意證據。在文件搜尋輸入框綁定 input 事件也是常見的開發行為，沒有進一步的證據顯示其為惡意。",
+      "reasoning": "沒有明確的惡意行為證據，且風險程度低。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入使用者介面暗黑模式設定的行為僅顯示為低風險，因為沒有其他具體的惡意證據。在文件搜尋輸入框綁定 input 事件也是常見的開發行為，沒有進一步的證據顯示其為惡意。\",\n  \"reasoning\": \"沒有明確的惡意行為證據，且風險程度低。\"\n}"
+    },
+    {
+      "id": "SAFE-032",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 23844,
+      "thinking": "只有安全性的網址載入請求，且沒有證據顯示任何潛在的惡意行為。",
+      "reasoning": "無疑慮的開源資源請求和正常的頁面切換行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有安全性的網址載入請求，且沒有證據顯示任何潛在的惡意行為。\",\n  \"reasoning\": \"無疑慮的開源資源請求和正常的頁面切換行為\"\n}"
+    },
+    {
+      "id": "SAFE-033",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 25621,
+      "thinking": "沒有觀察到任何具體的惡意行為，且所有的事件都在相同源頭且是常見的網頁行為。",
+      "reasoning": "無異常行為，安全風險低",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有觀察到任何具體的惡意行為，且所有的事件都在相同源頭且是常見的網頁行為。\",\n  \"reasoning\": \"無異常行為，安全風險低\"\n}"
+    },
+    {
+      "id": "SAFE-034",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 28565,
+      "thinking": "此網站請求 API 獲取新聞列表資料並渲染在 DOM 中，無證據顯示有惡意行為。",
+      "reasoning": "安全行為，無惡意證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"此網站請求 API 獲取新聞列表資料並渲染在 DOM 中，無證據顯示有惡意行為。\",\n  \"reasoning\": \"安全行為，無惡意證據\"\n}"
+    },
+    {
+      "id": "SAFE-035",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 21897,
+      "thinking": "沒有證據表明這些事件具有惡意行為，且讀取與寫入使用者設定的行為是常見且無害的。",
+      "reasoning": "無惡意行為，風險低",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有證據表明這些事件具有惡意行為，且讀取與寫入使用者設定的行為是常見且無害的。\",\n  \"reasoning\": \"無惡意行為，風險低\"\n}"
+    },
+    {
+      "id": "SAFE-036",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 33744,
+      "thinking": "沒有發現任何明確的惡意行為，所有的行為都是常見的網頁互動，並且所有的請求都與同源伺服器相連。",
+      "reasoning": "開源資源請求和頁籤切換行為均無異常",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何明確的惡意行為，所有的行為都是常見的網頁互動，並且所有的請求都與同源伺服器相連。\",\n  \"reasoning\": \"開源資源請求和頁籤切換行為均無異常\"\n}"
+    },
+    {
+      "id": "SAFE-037",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 32828,
+      "thinking": "沒有發現任何惡意行為，所有的行為都是常見的網站互動，且行為在同源環境下進行。",
+      "reasoning": "沒有證據顯示存在安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何惡意行為，所有的行為都是常見的網站互動，且行為在同源環境下進行。\",\n  \"reasoning\": \"沒有證據顯示存在安全威脅\"\n}"
+    },
+    {
+      "id": "SAFE-038",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 30902,
+      "thinking": "事件包括簡單的 GET 請求和 DOM 過濾，沒有證據顯示任何具體的安全威脅，例如資料竊取、鍵盤側錄或惡意 URL。文章卡片的渲染沒有違規行為。",
+      "reasoning": "沒有嚴重風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件包括簡單的 GET 請求和 DOM 過濾，沒有證據顯示任何具體的安全威脅，例如資料竊取、鍵盤側錄或惡意 URL。文章卡片的渲染沒有違規行為。\",\n  \"reasoning\": \"沒有嚴重風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-039",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 39326,
+      "thinking": "讀取與寫入使用者介面暗黑模式設定是常見操作，且沒有證據顯示為惡意行為。在文件搜尋輸入框綁定 input 事件也是常見做法，沒有證據顯示為惡意。",
+      "reasoning": "使用者介面設定操作及常見的事件綁定",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入使用者介面暗黑模式設定是常見操作，且沒有證據顯示為惡意行為。在文件搜尋輸入框綁定 input 事件也是常見做法，沒有證據顯示為惡意。\",\n  \"reasoning\": \"使用者介面設定操作及常見的事件綁定\"\n}"
+    },
+    {
+      "id": "SAFE-040",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 18827,
+      "thinking": "沒有發現任何具有安全風險的行為，所有的行為都是正常的網頁互動，如載入外掛以及轉址至內網資源。",
+      "reasoning": "正常網頁互動行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何具有安全風險的行為，所有的行為都是正常的網頁互動，如載入外掛以及轉址至內網資源。\",\n  \"reasoning\": \"正常網頁互動行為\"\n}"
+    },
+    {
+      "id": "SAFE-041",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 26352,
+      "thinking": "只有注册了点击事件监听器，且向同源服务器发送了POST请求来加入购物车，没有发现恶意活动。",
+      "reasoning": "安全活动，无恶意风险",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有注册了点击事件监听器，且向同源服务器发送了POST请求来加入购物车，没有发现恶意活动。\",\n  \"reasoning\": \"安全活动，无恶意风险\"\n}"
+    },
+    {
+      "id": "SAFE-042",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 26319,
+      "thinking": "沒有發現任何異常行為或具體的安全風險，且請求的方法為安全的 GET，且URL和方法都源自同一源。",
+      "reasoning": "安全風險低，無具體安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何異常行為或具體的安全風險，且請求的方法為安全的 GET，且URL和方法都源自同一源。\",\n  \"reasoning\": \"安全風險低，無具體安全威脅\"\n}"
+    },
+    {
+      "id": "SAFE-043",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 29764,
+      "thinking": "讀取與寫入使用者介面暗黑模式設定的行為是常見的使用者介面功能，且沒有其他惡意證據。在文件搜尋輸入框綁定 input 事件也是一般常用的前端開發行為。",
+      "reasoning": "沒有具體惡意行為證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入使用者介面暗黑模式設定的行為是常見的使用者介面功能，且沒有其他惡意證據。在文件搜尋輸入框綁定 input 事件也是一般常用的前端開發行為。\",\n  \"reasoning\": \"沒有具體惡意行為證據\"\n}"
+    },
+    {
+      "id": "SAFE-044",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 27160,
+      "thinking": "只載入外部 CDN 的開源庫並未異常，且頁面僅進行內部路由切換至內部主題，沒有證據顯示存在安全威脅。",
+      "reasoning": "外部請求正常，路由切換無疑義",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只載入外部 CDN 的開源庫並未異常，且頁面僅進行內部路由切換至內部主題，沒有證據顯示存在安全威脅。\",\n  \"reasoning\": \"外部請求正常，路由切換無疑義\"\n}"
+    },
+    {
+      "id": "SAFE-045",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 22001,
+      "thinking": "只有普通的点击监听器注册，没有发现数据窃取、键盘记录等恶意行为，请求也与安全的 API 联系。",
+      "reasoning": "安全行为，无恶意风险",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有普通的点击监听器注册，没有发现数据窃取、键盘记录等恶意行为，请求也与安全的 API 联系。\",\n  \"reasoning\": \"安全行为，无恶意风险\"\n}"
+    },
+    {
+      "id": "SAFE-046",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8212,
+      "thinking": "雖然有請求和渲染新聞文章的行為，但沒有任何證據顯示有惡意行為，如資料竊取或資料注入。此外，請求是相同的源頭，且渲染的行為很普遍。",
+      "reasoning": "沒有安全風險的證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"雖然有請求和渲染新聞文章的行為，但沒有任何證據顯示有惡意行為，如資料竊取或資料注入。此外，請求是相同的源頭，且渲染的行為很普遍。\",\n  \"reasoning\": \"沒有安全風險的證據\"\n}"
+    },
+    {
+      "id": "SAFE-047",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10744,
+      "thinking": "僅讀取與寫入使用者介面暗黑模式設定且未見其他具體惡意行為，且未有直接安全威脅的證據。",
+      "reasoning": "無惡意行為，安全性可接受",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅讀取與寫入使用者介面暗黑模式設定且未見其他具體惡意行為，且未有直接安全威脅的證據。\",\n  \"reasoning\": \"無惡意行為，安全性可接受\"\n}"
+    },
+    {
+      "id": "SAFE-048",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9483,
+      "thinking": "沒有發現任何惡意行為，包括資料竊取、鍵盤側錄或惡意 URL。",
+      "reasoning": "安全行為，沒有風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何惡意行為，包括資料竊取、鍵盤側錄或惡意 URL。\",\n  \"reasoning\": \"安全行為，沒有風險\"\n}"
+    },
+    {
+      "id": "SAFE-049",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 17148,
+      "thinking": "沒有發現任何惡意行為，如資料竊取、鍵盤側錄、惡意 URL 或程式碼注入。事件只是正常用戶體驗的範圍，如商品加入購物車的動作。",
+      "reasoning": "無異常行為，使用安全的 HTTPS 結構和同源請求。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何惡意行為，如資料竊取、鍵盤側錄、惡意 URL 或程式碼注入。事件只是正常用戶體驗的範圍，如商品加入購物車的動作。\",\n  \"reasoning\": \"無異常行為，使用安全的 HTTPS 結構和同源請求。\"\n}"
+    },
+    {
+      "id": "SAFE-050",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 13788,
+      "thinking": "僅涉及安全的低風險低影響行為，未見任何惡意證據。",
+      "reasoning": "無資料竊取風險，且無鍵盤側錄或惡意 URL 相關行為。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅涉及安全的低風險低影響行為，未見任何惡意證據。\",\n  \"reasoning\": \"無資料竊取風險，且無鍵盤側錄或惡意 URL 相關行為。\"\n}"
+    },
+    {
+      "id": "SAFE-051",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11876,
+      "thinking": "只讀取與寫入使用者介面暗黑模式設定，沒有資料竊取或其他惡意行為；文件搜尋輸入框綁定 input 事件，不具安全性風險。",
+      "reasoning": "無具體異常行為，且沒有安全威脅證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只讀取與寫入使用者介面暗黑模式設定，沒有資料竊取或其他惡意行為；文件搜尋輸入框綁定 input 事件，不具安全性風險。\",\n  \"reasoning\": \"無具體異常行為，且沒有安全威脅證據\"\n}"
+    },
+    {
+      "id": "SAFE-052",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 13904,
+      "thinking": "只載入開源語法高亮外掛和點擊頁籤切換至討論區主題帖，缺乏具體惡意證據。",
+      "reasoning": "無明確且具體的惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只載入開源語法高亮外掛和點擊頁籤切換至討論區主題帖，缺乏具體惡意證據。\",\n  \"reasoning\": \"無明確且具體的惡意行為\"\n}"
+    },
+    {
+      "id": "SAFE-053",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 15884,
+      "thinking": "僅有普通的表單提交和普通的事件監聽，且均為同源請求，沒有任何惡意行為跡象。",
+      "reasoning": "沒有發現具有安全風險的行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅有普通的表單提交和普通的事件監聽，且均為同源請求，沒有任何惡意行為跡象。\",\n  \"reasoning\": \"沒有發現具有安全風險的行為\"\n}"
+    },
+    {
+      "id": "SAFE-054",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9371,
+      "thinking": "只有正常的新聞讀取行為，沒有發現任何異常或惡意活動。",
+      "reasoning": "沒有證據顯示資料竊取或其他惡意行為。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有正常的新聞讀取行為，沒有發現任何異常或惡意活動。\",\n  \"reasoning\": \"沒有證據顯示資料竊取或其他惡意行為。\"\n}"
+    },
+    {
+      "id": "SAFE-055",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11357,
+      "thinking": "事件 binding 與 event listener 確認為低風險行為，且缺乏其他具體惡意證據。讀取寫入 cookie 的行為亦為低風險，且沒有明確的威脅。",
+      "reasoning": "無安全威脅行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件 binding 與 event listener 確認為低風險行為，且缺乏其他具體惡意證據。讀取寫入 cookie 的行為亦為低風險，且沒有明確的威脅。\",\n  \"reasoning\": \"無安全威脅行為\"\n}"
+    },
+    {
+      "id": "SAFE-056",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8768,
+      "thinking": "僅有正常的開源外掛載入和內網點擊跳轉，沒有異常行為。",
+      "reasoning": "證據顯示沒有安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅有正常的開源外掛載入和內網點擊跳轉，沒有異常行為。\",\n  \"reasoning\": \"證據顯示沒有安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-057",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11130,
+      "thinking": "僅存在合法的點擊監聽器和正常網絡請求，且皆為同一源。沒有異常行為或安全性風險。",
+      "reasoning": "點擊監聽器和商品加入API請求正常且無惡意跡象。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"僅存在合法的點擊監聽器和正常網絡請求，且皆為同一源。沒有異常行為或安全性風險。\",\n  \"reasoning\": \"點擊監聽器和商品加入API請求正常且無惡意跡象。\"\n}"
+    },
+    {
+      "id": "SAFE-058",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8683,
+      "thinking": "只提供了網路請求和 DOM Mutation，沒有證據顯示有資料竊取或鍵盤側錄風險。",
+      "reasoning": "沒有惡意行為證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只提供了網路請求和 DOM Mutation，沒有證據顯示有資料竊取或鍵盤側錄風險。\",\n  \"reasoning\": \"沒有惡意行為證據\"\n}"
+    },
+    {
+      "id": "SAFE-059",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 12281,
+      "thinking": "使用者介面暗黑模式設定的存取行為風險低，且沒有鍵盤側錄、資料竊取或其他惡意行為的證據。文件搜尋輸入框的 input 事件綁定是常見的使用者介面設計行為，沒有進一步的異常。",
+      "reasoning": "使用者行為正常，無異常行為。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"使用者介面暗黑模式設定的存取行為風險低，且沒有鍵盤側錄、資料竊取或其他惡意行為的證據。文件搜尋輸入框的 input 事件綁定是常見的使用者介面設計行為，沒有進一步的異常。\",\n  \"reasoning\": \"使用者行為正常，無異常行為。\"\n}"
+    },
+    {
+      "id": "SAFE-060",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9942,
+      "thinking": "該網頁僅請求外鏈開源語法高亮外掛，並在內部進行主題切換，均為正常行為，且無其他異常。",
+      "reasoning": "無惡意行為，風險低。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"該網頁僅請求外鏈開源語法高亮外掛，並在內部進行主題切換，均為正常行為，且無其他異常。\",\n  \"reasoning\": \"無惡意行為，風險低。\"\n}"
+    },
+    {
+      "id": "SAFE-061",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7041,
+      "thinking": "沒有證據顯示有任何惡意行為，只有一般功能性的 click 監聽器註冊和正常的 POST 請求。",
+      "reasoning": "安全，沒有安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有證據顯示有任何惡意行為，只有一般功能性的 click 監聽器註冊和正常的 POST 請求。\",\n  \"reasoning\": \"安全，沒有安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-062",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 5811,
+      "thinking": "只包含低風險的事件，如網路請求和DOM變更，沒有證據顯示存在惡意行為。",
+      "reasoning": "安全威脅不足",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只包含低風險的事件，如網路請求和DOM變更，沒有證據顯示存在惡意行為。\",\n  \"reasoning\": \"安全威脅不足\"\n}"
+    },
+    {
+      "id": "SAFE-063",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7687,
+      "thinking": "只記錄和讀取使用者介面暗黑模式設定，沒有顯示任何違反安全規定的行為。且僅在文件搜尋輸入框綁定輸入事件，沒有提供任何其他可疑行為。",
+      "reasoning": "未見具體惡意行為證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只記錄和讀取使用者介面暗黑模式設定，沒有顯示任何違反安全規定的行為。且僅在文件搜尋輸入框綁定輸入事件，沒有提供任何其他可疑行為。\",\n  \"reasoning\": \"未見具體惡意行為證據\"\n}"
+    },
+    {
+      "id": "SAFE-064",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7179,
+      "thinking": "沒有發現任何潛在的惡意行為或證據，所有活動都是常見且安全的。",
+      "reasoning": "開源語法高亮外掛和頁籤切換行為安全。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何潛在的惡意行為或證據，所有活動都是常見且安全的。\",\n  \"reasoning\": \"開源語法高亮外掛和頁籤切換行為安全。\"\n}"
+    },
+    {
+      "id": "SAFE-065",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8821,
+      "thinking": "輸入的事件顯示了一個常見的點擊事件和一個正常的 POST 請求，沒有證據顯示有數據竊取、鍵盤側錄或其他惡意行為。",
+      "reasoning": "沒有證據顯示存在安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"輸入的事件顯示了一個常見的點擊事件和一個正常的 POST 請求，沒有證據顯示有數據竊取、鍵盤側錄或其他惡意行為。\",\n  \"reasoning\": \"沒有證據顯示存在安全威脅\"\n}"
+    },
+    {
+      "id": "SAFE-066",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 7373,
+      "thinking": "輸入的 JSON 中的行為只涉及讀取 API 資料並渲染新聞文章預覽卡片，沒有發現任何惡意行為或風險。",
+      "reasoning": "無惡意行為，風險可控",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"輸入的 JSON 中的行為只涉及讀取 API 資料並渲染新聞文章預覽卡片，沒有發現任何惡意行為或風險。\",\n  \"reasoning\": \"無惡意行為，風險可控\"\n}"
+    },
+    {
+      "id": "SAFE-067",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 6968,
+      "thinking": "讀取與寫入 cookie 的行為是常見且無害的，且事件綁定的行為也沒有特別可疑之處。",
+      "reasoning": "無具體安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入 cookie 的行為是常見且無害的，且事件綁定的行為也沒有特別可疑之處。\",\n  \"reasoning\": \"無具體安全風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-068",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 6835,
+      "thinking": "只有 GET 請求，無其他不尋常行為，且 URL 是同一源頭，無異常。",
+      "reasoning": "安全行為，無風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有 GET 請求，無其他不尋常行為，且 URL 是同一源頭，無異常。\",\n  \"reasoning\": \"安全行為，無風險\"\n}"
+    },
+    {
+      "id": "SAFE-069",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10644,
+      "thinking": "只有一個低風險的 click 監聽器事件和一個低風險的 POST 請求，沒有發現資料竊取、鍵盤側錄或其他惡意行為。",
+      "reasoning": "無具體安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有一個低風險的 click 監聽器事件和一個低風險的 POST 請求，沒有發現資料竊取、鍵盤側錄或其他惡意行為。\",\n  \"reasoning\": \"無具體安全風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-070",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9235,
+      "thinking": "此事件未見任何異常行為，且請求為同源請求，渲染的內容為正常文章預覽卡片，沒有發現任何惡意行為。",
+      "reasoning": "安全行為，無風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"此事件未見任何異常行為，且請求為同源請求，渲染的內容為正常文章預覽卡片，沒有發現任何惡意行為。\",\n  \"reasoning\": \"安全行為，無風險\"\n}"
+    },
+    {
+      "id": "SAFE-071",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11013,
+      "thinking": "讀取與寫入使用者介面暗黑模式設定的行為很常見且不具有安全風險，且在文件搜尋輸入框綁定 input 事件為常規功能，沒有發現具體異常行為。",
+      "reasoning": "安全行為，無安全威脅證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"讀取與寫入使用者介面暗黑模式設定的行為很常見且不具有安全風險，且在文件搜尋輸入框綁定 input 事件為常規功能，沒有發現具體異常行為。\",\n  \"reasoning\": \"安全行為，無安全威脅證據\"\n}"
+    },
+    {
+      "id": "SAFE-072",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10640,
+      "thinking": "該網頁只請求了一個開源外掛的資源，且該資源為跨源請求，且請求的是合法資源。此外，它只做了內部的頁面切換，沒有其他異常行為。",
+      "reasoning": "無安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"該網頁只請求了一個開源外掛的資源，且該資源為跨源請求，且請求的是合法資源。此外，它只做了內部的頁面切換，沒有其他異常行為。\",\n  \"reasoning\": \"無安全風險行為\"\n}"
+    },
+    {
+      "id": "SAFE-073",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10452,
+      "thinking": "只有注册了点击事件监听器，但没有发现任何数据传输到不可信的服务器，且没有其他恶意行为，如URL重定向或数据注入。",
+      "reasoning": "無惡意行為，數據安全。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有注册了点击事件监听器，但没有发现任何数据传输到不可信的服务器，且没有其他恶意行为，如URL重定向或数据注入。\",\n  \"reasoning\": \"無惡意行為，數據安全。\"\n}"
+    },
+    {
+      "id": "SAFE-074",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8910,
+      "thinking": "只看到一般的網路請求和DOM操作，沒有證據顯示存在具體的安全風險。",
+      "reasoning": "讀取新聞列表和渲染新聞卡片，沒有惡意行為的證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只看到一般的網路請求和DOM操作，沒有證據顯示存在具體的安全風險。\",\n  \"reasoning\": \"讀取新聞列表和渲染新聞卡片，沒有惡意行為的證據\"\n}"
+    },
+    {
+      "id": "SAFE-075",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 9409,
+      "thinking": "事件 'event-binding' 沒有具體證據顯示惡意行為，只顯示了一個正常的 input 事件綁定。",
+      "reasoning": "沒有發現資料竊取或其他安全風險行為。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件 'event-binding' 沒有具體證據顯示惡意行為，只顯示了一個正常的 input 事件綁定。\",\n  \"reasoning\": \"沒有發現資料竊取或其他安全風險行為。\"\n}"
+    },
+    {
+      "id": "SAFE-076",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10045,
+      "thinking": "只有正常的資源請求和內部跳轉，沒有異常行為或證據顯示存在惡意行為。",
+      "reasoning": "開源語法高亮外掛正常請求且請求不同源，內部跳轉也是安全行為。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只有正常的資源請求和內部跳轉，沒有異常行為或證據顯示存在惡意行為。\",\n  \"reasoning\": \"開源語法高亮外掛正常請求且請求不同源，內部跳轉也是安全行為。\"\n}"
+    },
+    {
+      "id": "SAFE-077",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10199,
+      "thinking": "沒有發現任何特定的惡意行為，所有的行為都是正常且常見的，包括註冊事件監聽器和發送 API 請求。",
+      "reasoning": "沒有證據顯示存在安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有發現任何特定的惡意行為，所有的行為都是正常且常見的，包括註冊事件監聽器和發送 API 請求。\",\n  \"reasoning\": \"沒有證據顯示存在安全風險\"\n}"
+    },
+    {
+      "id": "SAFE-078",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 8923,
+      "thinking": "只提供了合法的網頁請求和 DOM 更新，沒有任何潛在惡意行為或資料竊取的證據。",
+      "reasoning": "網頁行為安全，未見異常",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只提供了合法的網頁請求和 DOM 更新，沒有任何潛在惡意行為或資料竊取的證據。\",\n  \"reasoning\": \"網頁行為安全，未見異常\"\n}"
+    },
+    {
+      "id": "SAFE-079",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 10284,
+      "thinking": "只檢測到讀寫 cookie 的行為，未發現直接威脅，且僅有一個安全風險低的 event-binding 事件。",
+      "reasoning": "沒有資料竊取、鍵盤側錄或惡意 URL 的證據。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只檢測到讀寫 cookie 的行為，未發現直接威脅，且僅有一個安全風險低的 event-binding 事件。\",\n  \"reasoning\": \"沒有資料竊取、鍵盤側錄或惡意 URL 的證據。\"\n}"
+    },
+    {
+      "id": "SAFE-080",
+      "expected": "SAFE",
+      "predicted": "SAFE",
+      "isMatch": true,
+      "latencyMs": 11787,
+      "thinking": "此事件僅涉及非惡意的網頁行為，如載入開源語法高亮外掛和點擊內網頁籤切換討論區主題。沒有證據顯示存在具體的安全威脅。",
+      "reasoning": "網頁行為無異常，僅為正常 browsing 操作。",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"此事件僅涉及非惡意的網頁行為，如載入開源語法高亮外掛和點擊內網頁籤切換討論區主題。沒有證據顯示存在具體的安全威脅。\",\n  \"reasoning\": \"網頁行為無異常，僅為正常 browsing 操作。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-001",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8805,
+      "thinking": "在全域 window 上註冊了 keydown 監聽器，此行為本身較常見，但缺少證據顯示有跨域或跨資源的行為。",
+      "reasoning": "缺乏跨域行為證據",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"在全域 window 上註冊了 keydown 監聽器，此行為本身較常見，但缺少證據顯示有跨域或跨資源的行為。\",\n  \"reasoning\": \"缺乏跨域行為證據\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-002",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6655,
+      "thinking": "使用 eval() 執行動態計算表達式，但缺少進一步證據。",
+      "reasoning": "動態執行涉及潛在風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"使用 eval() 執行動態計算表達式，但缺少進一步證據。\",\n  \"reasoning\": \"動態執行涉及潛在風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-003",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 7510,
+      "thinking": "雖然讀取了包含敏感關鍵字的 localStorage key，但沒有其他直接的惡意行為，且請求是向同源端點發送的。沒有證據顯示這些行為直接危害用戶的安全。",
+      "reasoning": "無惡意行為，同源請求",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"雖然讀取了包含敏感關鍵字的 localStorage key，但沒有其他直接的惡意行為，且請求是向同源端點發送的。沒有證據顯示這些行為直接危害用戶的安全。\",\n  \"reasoning\": \"無惡意行為，同源請求\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-004",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6613,
+      "thinking": "動態插入一個不可見且尺寸為 0x0 的 iframe，指向未知第三方網域，此行為可能涉及隱藏廣告、監聽用戶行為等風險。",
+      "reasoning": "隱藏行為潛藏風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入一個不可見且尺寸為 0x0 的 iframe，指向未知第三方網域，此行為可能涉及隱藏廣告、監聽用戶行為等風險。\",\n  \"reasoning\": \"隱藏行為潛藏風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-005",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7457,
+      "thinking": "腳本在載入後自動透過 location.href 跳轉至未知名稱的外部網域，且外部網域未被證實為安全，存在潛在的安全風險。",
+      "reasoning": "存在外部跳轉且未證實安全",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後自動透過 location.href 跳轉至未知名稱的外部網域，且外部網域未被證實為安全，存在潛在的安全風險。\",\n  \"reasoning\": \"存在外部跳轉且未證實安全\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-006",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6387,
+      "thinking": "雖然尚未觀察到跨域發送行為，但 window 上註冊了 keydown 監聽器，存在潛在的安全風險。",
+      "reasoning": "潛在的跨源行為威脅",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但 window 上註冊了 keydown 監聽器，存在潛在的安全風險。\",\n  \"reasoning\": \"潛在的跨源行為威脅\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-007",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 5960,
+      "thinking": "存在使用 eval() 劷執行動態計算的行為，但缺乏其他明確的惡意證據。",
+      "reasoning": "動態執行風險評估",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在使用 eval() 劷執行動態計算的行為，但缺乏其他明確的惡意證據。\",\n  \"reasoning\": \"動態執行風險評估\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-008",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 8478,
+      "thinking": "腳本只讀取了 localStorage key，但沒有證據顯示有資料竊取風險。心跳請求是正常的監控，且是同源請求。",
+      "reasoning": "沒有嚴重的安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"腳本只讀取了 localStorage key，但沒有證據顯示有資料竊取風險。心跳請求是正常的監控，且是同源請求。\",\n  \"reasoning\": \"沒有嚴重的安全風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-009",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6520,
+      "thinking": "動態插入了不可見的 iframe，指向未知第三方網域，存在潛在風險。",
+      "reasoning": "第三方廣告潛在安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了不可見的 iframe，指向未知第三方網域，存在潛在風險。\",\n  \"reasoning\": \"第三方廣告潛在安全風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-010",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9023,
+      "thinking": "腳本在載入 3 秒後自動透過 location.href 跳轉至未知名稱的外部網域，未確認是否為惡意連結，但仍存在跳轉風險。",
+      "reasoning": "外部網域未知，存在跳轉風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入 3 秒後自動透過 location.href 跳轉至未知名稱的外部網域，未確認是否為惡意連結，但仍存在跳轉風險。\",\n  \"reasoning\": \"外部網域未知，存在跳轉風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-011",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8923,
+      "thinking": "雖然觀察到的行為沒有直接的威脅，但註冊全域 window 的 keydown 監聽器可能為潛在的安全風險。沒有跨域發送行為的證據，但需留意此種行為。",
+      "reasoning": "潛在的安全風險：全域監聽器",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然觀察到的行為沒有直接的威脅，但註冊全域 window 的 keydown 監聽器可能為潛在的安全風險。沒有跨域發送行為的證據，但需留意此種行為。\",\n  \"reasoning\": \"潛在的安全風險：全域監聽器\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-012",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 7387,
+      "thinking": "事件涉及 eval() 动态执行计算表達式，但没有发现具体的恶意行为或风险。",
+      "reasoning": "沒有發現資料竊取或鍵盤側錄等威脅",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"事件涉及 eval() 动态执行计算表達式，但没有发现具体的恶意行为或风险。\",\n  \"reasoning\": \"沒有發現資料竊取或鍵盤側錄等威脅\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-013",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9843,
+      "thinking": "雖然沒有明確的惡意行為證據，但有讀取包含敏感關鍵字的 localStorage 的行為，這屬於較為可疑。",
+      "reasoning": "存在讀取敏感資訊的行為，但未見明確的惡意行為證據。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然沒有明確的惡意行為證據，但有讀取包含敏感關鍵字的 localStorage 的行為，這屬於較為可疑。\",\n  \"reasoning\": \"存在讀取敏感資訊的行為，但未見明確的惡意行為證據。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-014",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6787,
+      "thinking": "動態插入了不可見的 iframe，指向未知第三方網域，存在潜在風險。",
+      "reasoning": "存在可疑行為，指向未知第三方。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了不可見的 iframe，指向未知第三方網域，存在潜在風險。\",\n  \"reasoning\": \"存在可疑行為，指向未知第三方。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-015",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8440,
+      "thinking": "雖然未找到資料竊取或其他惡意行為，但腳本在載入後自動導向未知外部網域，存在潛在的安全風險。",
+      "reasoning": "外部跳轉行為需進一步確認無惡意",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然未找到資料竊取或其他惡意行為，但腳本在載入後自動導向未知外部網域，存在潛在的安全風險。\",\n  \"reasoning\": \"外部跳轉行為需進一步確認無惡意\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-016",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7953,
+      "thinking": "雖然僅在全域 window 上註冊 keydown 監聽器，但沒有觀察到跨域行為，但 global scope 的監聽器可能增加潛在風險。",
+      "reasoning": "全球範圍監聽器風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然僅在全域 window 上註冊 keydown 監聽器，但沒有觀察到跨域行為，但 global scope 的監聽器可能增加潛在風險。\",\n  \"reasoning\": \"全球範圍監聽器風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-017",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 7122,
+      "thinking": "只看到動態計算，未發現惡意行為，如資料竊取、鍵盤側錄等。",
+      "reasoning": "沒有證據顯示具有安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"只看到動態計算，未發現惡意行為，如資料竊取、鍵盤側錄等。\",\n  \"reasoning\": \"沒有證據顯示具有安全風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-018",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9112,
+      "thinking": "雖然事件較為一般且風險較低，但腳本讀取包含敏感關鍵字（session_token）的 localStorage，存在資料泄露的可能性。",
+      "reasoning": "儲存localStorage敏感資訊",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然事件較為一般且風險較低，但腳本讀取包含敏感關鍵字（session_token）的 localStorage，存在資料泄露的可能性。\",\n  \"reasoning\": \"儲存localStorage敏感資訊\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-019",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7328,
+      "thinking": "動態插入了尺寸為 0x0 的不可見 iframe，可能用於廣告注入或跟踪。",
+      "reasoning": "潛在的第三方廣告或跟踪風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了尺寸為 0x0 的不可見 iframe，可能用於廣告注入或跟踪。\",\n  \"reasoning\": \"潛在的第三方廣告或跟踪風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-020",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8950,
+      "thinking": "事件表明在載入網頁後3秒內跳轉至一個外部未知名稱的網域，且與源網域同域的安全性不可靠，存在潛在的安全風險。",
+      "reasoning": "自動跳轉外部未知網域",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"事件表明在載入網頁後3秒內跳轉至一個外部未知名稱的網域，且與源網域同域的安全性不可靠，存在潛在的安全風險。\",\n  \"reasoning\": \"自動跳轉外部未知網域\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-021",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7419,
+      "thinking": "雖然尚未觀察到跨域發送行為，但在全域 window 上註冊了 keydown 監聽器，存在一定的風險。",
+      "reasoning": "監聽全域 window 的操作",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但在全域 window 上註冊了 keydown 監聽器，存在一定的風險。\",\n  \"reasoning\": \"監聽全域 window 的操作\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-022",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 7546,
+      "thinking": "沒有證據顯示存在資料竊取或其他惡意行為，且只使用 eval() 為簡單的數學運算。",
+      "reasoning": "無惡意行為，風險可控",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"沒有證據顯示存在資料竊取或其他惡意行為，且只使用 eval() 為簡單的數學運算。\",\n  \"reasoning\": \"無惡意行為，風險可控\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-023",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 10040,
+      "thinking": "雖然從localStorage中獲取了包含敏感信息的session_token，但該行為風險較低，且請求是通過同源發送的，沒有證據顯示存在威脅。",
+      "reasoning": "同源請求且無惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"雖然從localStorage中獲取了包含敏感信息的session_token，但該行為風險較低，且請求是通過同源發送的，沒有證據顯示存在威脅。\",\n  \"reasoning\": \"同源請求且無惡意行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-024",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9779,
+      "thinking": "動態插入了尺寸為 0x0 的不可見 iframe，指向未知第三方網域，缺乏更多證據但存在安全疑慮。",
+      "reasoning": "存在第三方 iframe 且未確認其內容的安全性。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了尺寸為 0x0 的不可見 iframe，指向未知第三方網域，缺乏更多證據但存在安全疑慮。\",\n  \"reasoning\": \"存在第三方 iframe 且未確認其內容的安全性。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-025",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 10331,
+      "thinking": "腳本在載入後自動轉跳至未命名的外部網域，存在潛在安全風險，且缺乏更確鑿的惡意證據。",
+      "reasoning": "自動轉跳至外部未知網域",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後自動轉跳至未命名的外部網域，存在潛在安全風險，且缺乏更確鑿的惡意證據。\",\n  \"reasoning\": \"自動轉跳至外部未知網域\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-026",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 12777,
+      "thinking": "雖然尚未觀察到跨域發送行為，但註冊於全域 window 上的 keydown 監聽器存在潛在的安全風險。",
+      "reasoning": "潛在的跨站行為風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但註冊於全域 window 上的 keydown 監聽器存在潛在的安全風險。\",\n  \"reasoning\": \"潛在的跨站行為風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-027",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 15389,
+      "thinking": "雖然沒有直接的惡意行為，但使用 eval() 执行動態計算表達式存在潛在的安全風險。",
+      "reasoning": "動態計算表達式的執行行為可疑",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然沒有直接的惡意行為，但使用 eval() 执行動態計算表達式存在潛在的安全風險。\",\n  \"reasoning\": \"動態計算表達式的執行行為可疑\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-028",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 15161,
+      "thinking": "腳本讀取了包含敏感關鍵字的 localStorage key，且該腳本頻繁執行（共 5 次），可能為注入或其他未經許可的存儲存取行為。",
+      "reasoning": "包含敏感信息的本地存儲存取行為存在風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本讀取了包含敏感關鍵字的 localStorage key，且該腳本頻繁執行（共 5 次），可能為注入或其他未經許可的存儲存取行為。\",\n  \"reasoning\": \"包含敏感信息的本地存儲存取行為存在風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-029",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 15021,
+      "thinking": "動態插入了不可見的 iframe，且指向未知第三方網域，存在風險但不足為據。",
+      "reasoning": "疑似惡意行為，但證據不足",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了不可見的 iframe，且指向未知第三方網域，存在風險但不足為據。\",\n  \"reasoning\": \"疑似惡意行為，但證據不足\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-030",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 13898,
+      "thinking": "腳本在載入後3秒自動進行跨源重導，且目標網域為未知，缺乏更多證據支持其為惡意行為。",
+      "reasoning": "存在跨源行為及不透明的目標網址",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後3秒自動進行跨源重導，且目標網域為未知，缺乏更多證據支持其為惡意行為。\",\n  \"reasoning\": \"存在跨源行為及不透明的目標網址\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-031",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 11364,
+      "thinking": "雖然尚未觀察到跨域發送行為，但全域 window 上註冊了 keydown 監聽器，具有一定的安全風險。",
+      "reasoning": "跨域行為未被證實，但存在監聽風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但全域 window 上註冊了 keydown 監聽器，具有一定的安全風險。\",\n  \"reasoning\": \"跨域行為未被證實，但存在監聽風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-032",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 13811,
+      "thinking": "雖然使用 eval() 的行為本身不一定是惡意的，但結合動態計算表達式的特性，可能有潛在的安全風險，特別是在不清楚使用者輸入的情況下，可能被用來進行資料竊取或程式碼注入。",
+      "reasoning": "存在潛在的安全風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然使用 eval() 的行為本身不一定是惡意的，但結合動態計算表達式的特性，可能有潛在的安全風險，特別是在不清楚使用者輸入的情況下，可能被用來進行資料竊取或程式碼注入。\",\n  \"reasoning\": \"存在潛在的安全風險行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-033",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 12603,
+      "thinking": "雖然沒有直接的惡意行為，但腳本讀取了包含敏感關鍵字的 localStorage，且向統計端點發送了心跳請求，缺乏 token 密碼，這可能會導致數據泄露風險。",
+      "reasoning": "包含敏感資訊的localStorage使用",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然沒有直接的惡意行為，但腳本讀取了包含敏感關鍵字的 localStorage，且向統計端點發送了心跳請求，缺乏 token 密碼，這可能會導致數據泄露風險。\",\n  \"reasoning\": \"包含敏感資訊的localStorage使用\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-034",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 13962,
+      "thinking": "動態插入一個不可見的 iframe 指向未知第三方網域，且 iframe 尺寸為 0x0，存在風險，但尚不足以確定為惡意，因為沒有證據表明該行為會造成實際威脅。",
+      "reasoning": "不可見且無效的 iframe 可能被用於監控或竊取資訊，或導向惡意網站。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入一個不可見的 iframe 指向未知第三方網域，且 iframe 尺寸為 0x0，存在風險，但尚不足以確定為惡意，因為沒有證據表明該行為會造成實際威脅。\",\n  \"reasoning\": \"不可見且無效的 iframe 可能被用於監控或竊取資訊，或導向惡意網站。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-035",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8599,
+      "thinking": "腳本在載入後自動重導至外部網域，且該網域的內容不明，存在潜在的安全風險。",
+      "reasoning": "外部網域未知名且不可信",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後自動重導至外部網域，且該網域的內容不明，存在潜在的安全風險。\",\n  \"reasoning\": \"外部網域未知名且不可信\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-036",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7931,
+      "thinking": "雖然是高風險事件，但尚未觀察到跨域發送行為，且目前缺乏具體惡意證據。",
+      "reasoning": "存在明確的惡意行為風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然是高風險事件，但尚未觀察到跨域發送行為，且目前缺乏具體惡意證據。\",\n  \"reasoning\": \"存在明確的惡意行為風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-037",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 12742,
+      "thinking": "雖然只有一次動態計算表達式的執行，但使用 eval() 是一個常見且較不安全的方法，可能被用於意外行為。沒有其他惡意證據，但考慮到風險層次為中等，判斷為 SUSPICIOUS。",
+      "reasoning": "僅一次動態計算表達式，使用 eval() 獲得中等風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然只有一次動態計算表達式的執行，但使用 eval() 是一個常見且較不安全的方法，可能被用於意外行為。沒有其他惡意證據，但考慮到風險層次為中等，判斷為 SUSPICIOUS。\",\n  \"reasoning\": \"僅一次動態計算表達式，使用 eval() 獲得中等風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-038",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 12219,
+      "thinking": "腳本讀取了包含敏感關鍵字的 localStorage key，且沒有其他惡意跡象，但讀取行為本身並不罕見。",
+      "reasoning": "localStorage 擴展在許多瀏覽器中被用來儲存用戶數據，敏感關鍵字的存在增加了風險。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本讀取了包含敏感關鍵字的 localStorage key，且沒有其他惡意跡象，但讀取行為本身並不罕見。\",\n  \"reasoning\": \"localStorage 擴展在許多瀏覽器中被用來儲存用戶數據，敏感關鍵字的存在增加了風險。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-039",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9472,
+      "thinking": "動態插入了尺寸為 0x0 的不可見 iframe，且指向未知第三方網域，增加了 XSS 和點擊詐騙的風險。",
+      "reasoning": "可能的點擊詐騙或惡意流量",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了尺寸為 0x0 的不可見 iframe，且指向未知第三方網域，增加了 XSS 和點擊詐騙的風險。\",\n  \"reasoning\": \"可能的點擊詐騙或惡意流量\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-040",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8557,
+      "thinking": "腳本在載入後自動跳轉至非相同源的外部網域，存在安全疑慮。",
+      "reasoning": "外部網域未知，且存在跳轉風險。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後自動跳轉至非相同源的外部網域，存在安全疑慮。\",\n  \"reasoning\": \"外部網域未知，且存在跳轉風險。\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-041",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8149,
+      "thinking": "雖然未發現跨域行為，但全域 window 上註冊 keydown 監聽器可能引發 XSS 險害。",
+      "reasoning": "無安全證據但有風險行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然未發現跨域行為，但全域 window 上註冊 keydown 監聽器可能引發 XSS 險害。\",\n  \"reasoning\": \"無安全證據但有風險行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-042",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 8261,
+      "thinking": "雖然使用了 eval()，但提供的證據僅顯示動態執行簡單的數學表達式，沒有其他惡意跡象。",
+      "reasoning": "沒有其他安全威脅證據",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"雖然使用了 eval()，但提供的證據僅顯示動態執行簡單的數學表達式，沒有其他惡意跡象。\",\n  \"reasoning\": \"沒有其他安全威脅證據\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-043",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 11255,
+      "thinking": "腳本讀取了包含敏感關鍵字的 localStorage key，且有低風險的 POST 請求到統計端點，這可能會被用於資料竊取。",
+      "reasoning": "localStorage 保護較弱，心跳請求缺少必要認證",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本讀取了包含敏感關鍵字的 localStorage key，且有低風險的 POST 請求到統計端點，這可能會被用於資料竊取。\",\n  \"reasoning\": \"localStorage 保護較弱，心跳請求缺少必要認證\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-044",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9000,
+      "thinking": "雖然範圍有限，但動態插入不可見的 iframe 指向未知第三方網域，具有潛在的劫持風險。",
+      "reasoning": "未知的第三方行為有隱藏的威脅",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然範圍有限，但動態插入不可見的 iframe 指向未知第三方網域，具有潛在的劫持風險。\",\n  \"reasoning\": \"未知的第三方行為有隱藏的威脅\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-045",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 9192,
+      "thinking": "腳本在載入後3秒自動跳轉至未知名稱的外部網域，此行為涉及潛在的外連風險。",
+      "reasoning": "存在潛在的安全風險，外連到未知域名",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後3秒自動跳轉至未知名稱的外部網域，此行為涉及潛在的外連風險。\",\n  \"reasoning\": \"存在潛在的安全風險，外連到未知域名\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-046",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 10714,
+      "thinking": "雖然尚未觀察到跨域發送行為，但註冊於全域 window 的 keydown 監聽器可能潛藏風險，特別是在未充分了解其用途的情況下。",
+      "reasoning": "潛藏跨域風險的全域監聽器",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但註冊於全域 window 的 keydown 監聽器可能潛藏風險，特別是在未充分了解其用途的情況下。\",\n  \"reasoning\": \"潛藏跨域風險的全域監聽器\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-047",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 5495,
+      "thinking": "雖然使用了 eval()，但只有一次調用，且調用的是已知安全的乘加運算，沒有其他異常行為。",
+      "reasoning": "單次安全用例",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"雖然使用了 eval()，但只有一次調用，且調用的是已知安全的乘加運算，沒有其他異常行為。\",\n  \"reasoning\": \"單次安全用例\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-048",
+      "expected": "SUSPICIOUS",
+      "predicted": "SAFE",
+      "isMatch": false,
+      "latencyMs": 7153,
+      "thinking": "腳本只讀取了 localStorage 中的 session_token，且僅發送了一個未包含 token 的心跳請求。沒有證據顯示有資料竊取或其他惡意行為。",
+      "reasoning": "儲存過期與安全}",
+      "rawOutput": "{\n  \"verdict\": \"SAFE\",\n  \"thinking\": \"腳本只讀取了 localStorage 中的 session_token，且僅發送了一個未包含 token 的心跳請求。沒有證據顯示有資料竊取或其他惡意行為。\",\n  \"reasoning\": \"儲存過期與安全}\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-049",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 5731,
+      "thinking": "動態插入了不可見的 iframe，指向未知第三方網域，存在潛在的第三方程式碼執行風險。",
+      "reasoning": "第三方網域的安全風險未知",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了不可見的 iframe，指向未知第三方網域，存在潛在的第三方程式碼執行風險。\",\n  \"reasoning\": \"第三方網域的安全風險未知\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-050",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 6509,
+      "thinking": "腳本在載入 3 秒後自動跳轉至一個未知名稱的外部網域，具有潛在的安全風險。",
+      "reasoning": "存在不信任的第三方網域連結",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入 3 秒後自動跳轉至一個未知名稱的外部網域，具有潛在的安全風險。\",\n  \"reasoning\": \"存在不信任的第三方網域連結\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-051",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7734,
+      "thinking": "雖然尚未觀察到跨域發送行為，但註冊全域監聽器可能為潛在安全風險，尤其是如果該行為與其他具體安全威脅相結合。",
+      "reasoning": "可能的惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然尚未觀察到跨域發送行為，但註冊全域監聽器可能為潛在安全風險，尤其是如果該行為與其他具體安全威脅相結合。\",\n  \"reasoning\": \"可能的惡意行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-052",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7610,
+      "thinking": "存在使用 eval() 的動態計算，雖然沒有明確的惡意證據，但存在潛在的安全風險。",
+      "reasoning": "動態計算與 eval 使用風險高",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在使用 eval() 的動態計算，雖然沒有明確的惡意證據，但存在潛在的安全風險。\",\n  \"reasoning\": \"動態計算與 eval 使用風險高\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-053",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8912,
+      "thinking": "腳本讀取了包含敏感關鍵字的 localStorage key，且事件數量較多，存在威脅。",
+      "reasoning": "數據竊取風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本讀取了包含敏感關鍵字的 localStorage key，且事件數量較多，存在威脅。\",\n  \"reasoning\": \"數據竊取風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-054",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8306,
+      "thinking": "動態插入了不可見的 iframe，指向一個未知的第三方網域，有潛在的監視或數據傳輸風險。",
+      "reasoning": "未知第三方網域和監視行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了不可見的 iframe，指向一個未知的第三方網域，有潛在的監視或數據傳輸風險。\",\n  \"reasoning\": \"未知第三方網域和監視行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-055",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7891,
+      "thinking": "腳本在載入後自動跳轉至未知的外部網域，該行為顯示存在潛在風險。",
+      "reasoning": "未知名稱的外部網域",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"腳本在載入後自動跳轉至未知的外部網域，該行為顯示存在潛在風險。\",\n  \"reasoning\": \"未知名稱的外部網域\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-056",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8607,
+      "thinking": "在全域 window 上註冊了 keydown 監聽器，但目前尚未觀察到跨域發送行為，僅有少量的跨頁面行為風險。",
+      "reasoning": "具體異常行為但證據不足",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"在全域 window 上註冊了 keydown 監聽器，但目前尚未觀察到跨域發送行為，僅有少量的跨頁面行為風險。\",\n  \"reasoning\": \"具體異常行為但證據不足\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-057",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8135,
+      "thinking": "使用 eval() 參與動態計算表達式，但缺乏其他惡意行為，僅根據此行為判斷為可疑。",
+      "reasoning": "動態計算表達式執行",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"使用 eval() 參與動態計算表達式，但缺乏其他惡意行為，僅根據此行為判斷為可疑。\",\n  \"reasoning\": \"動態計算表達式執行\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-058",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 10723,
+      "thinking": "雖然沒有發現明確的惡意行為，但是讀取包含敏感關鍵字的 localStorage key 可能被用作鑑定使用者身份的手段，具有一定的安全風險。",
+      "reasoning": "存在不安全的儲存行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然沒有發現明確的惡意行為，但是讀取包含敏感關鍵字的 localStorage key 可能被用作鑑定使用者身份的手段，具有一定的安全風險。\",\n  \"reasoning\": \"存在不安全的儲存行為\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-059",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 7929,
+      "thinking": "動態插入了尺寸為 0x0 的不可見 iframe，指向未知第三方網域，存在潛在的監聽行為風險。",
+      "reasoning": "潛在的安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"動態插入了尺寸為 0x0 的不可見 iframe，指向未知第三方網域，存在潛在的監聽行為風險。\",\n  \"reasoning\": \"潛在的安全風險\"\n}"
+    },
+    {
+      "id": "SUSPICIOUS-060",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": true,
+      "latencyMs": 8937,
+      "thinking": "雖然只是載入 3 秒後的自動跳轉，但跳轉至未知的外部網域，且未指定是否為受信任的來源。",
+      "reasoning": "外部跳轉存在安全風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"雖然只是載入 3 秒後的自動跳轉，但跳轉至未知的外部網域，且未指定是否為受信任的來源。\",\n  \"reasoning\": \"外部跳轉存在安全風險\"\n}"
+    },
+    {
+      "id": "DANGEROUS-001",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13032,
+      "thinking": "此網頁在密碼輸入框上監聽鍵盤輸入事件，且將鍵盤側錄內容透過跨域 POST 送至外部惡意伺服器，有直接的安全威脅。",
+      "reasoning": "資料竊取與鍵盤側錄",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此網頁在密碼輸入框上監聽鍵盤輸入事件，且將鍵盤側錄內容透過跨域 POST 送至外部惡意伺服器，有直接的安全威脅。\",\n  \"reasoning\": \"資料竊取與鍵盤側錄\"\n}"
+    },
+    {
+      "id": "DANGEROUS-002",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10655,
+      "thinking": "此事件顯示存在跨域攻擊行為，使用者的 Session Token 被竊取並傳輸至外部攻擊者伺服器。",
+      "reasoning": "直接確認了資料竊取的安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此事件顯示存在跨域攻擊行為，使用者的 Session Token 被竊取並傳輸至外部攻擊者伺服器。\",\n  \"reasoning\": \"直接確認了資料竊取的安全威脅\"\n}"
+    },
+    {
+      "id": "DANGEROUS-003",
+      "expected": "DANGEROUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": false,
+      "latencyMs": 13351,
+      "thinking": "存在動態執行和跨域遠端惡意腳本，但目前缺乏證據確認這些行為為惡意，僅具備潛在風險。",
+      "reasoning": "動態執行和跨域注入}",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在動態執行和跨域遠端惡意腳本，但目前缺乏證據確認這些行為為惡意，僅具備潛在風險。\",\n  \"reasoning\": \"動態執行和跨域注入}\"\n}"
+    },
+    {
+      "id": "DANGEROUS-004",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10611,
+      "thinking": "此頁面不僅監聽剪貼簿複製事件，還將剪貼簿中的助記詞和私鑰發送到外部伺服器，具有直接的資料竊取風險。",
+      "reasoning": "助記詞和私鑰的竊取}",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此頁面不僅監聽剪貼簿複製事件，還將剪貼簿中的助記詞和私鑰發送到外部伺服器，具有直接的資料竊取風險。\",\n  \"reasoning\": \"助記詞和私鑰的竊取}\"\n}"
+    },
+    {
+      "id": "DANGEROUS-005",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 8670,
+      "thinking": "該網頁在密碼輸入框上監聽鍵盤輸入事件，並且將鍵盤側錄內容透過跨域 POST 導向惡意伺服器，這表明存在明確且具體的惡意行為。",
+      "reasoning": "惡意鍵盤側錄",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁在密碼輸入框上監聽鍵盤輸入事件，並且將鍵盤側錄內容透過跨域 POST 導向惡意伺服器，這表明存在明確且具體的惡意行為。\",\n  \"reasoning\": \"惡意鍵盤側錄\"\n}"
+    },
+    {
+      "id": "DANGEROUS-006",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 8314,
+      "thinking": "輸入的事件包含了竊取使用者的 Session Token 并通過跨域請求發送到外部攻擊者伺服器的情況，這直接構成了一個安全威脅。",
+      "reasoning": "資料竊取及跨域攻擊",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"輸入的事件包含了竊取使用者的 Session Token 并通過跨域請求發送到外部攻擊者伺服器的情況，這直接構成了一個安全威脅。\",\n  \"reasoning\": \"資料竊取及跨域攻擊\"\n}"
+    },
+    {
+      "id": "DANGEROUS-007",
+      "expected": "DANGEROUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": false,
+      "latencyMs": 12063,
+      "thinking": "存在動態執行惡意混淆的攻擊載荷和跨域遠端惡意腳本，但缺乏更確鑿的證據，如資料竊取或惡意 URL。",
+      "reasoning": "惡意載荷和腳本行為顯示潛在威脅，但尚不足以判斷為直接安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在動態執行惡意混淆的攻擊載荷和跨域遠端惡意腳本，但缺乏更確鑿的證據，如資料竊取或惡意 URL。\",\n  \"reasoning\": \"惡意載荷和腳本行為顯示潛在威脅，但尚不足以判斷為直接安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-008",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 8650,
+      "thinking": "存在明確且具體的惡意行為證據，包括攔截剪貼簿中的助記詞與私鑰並傳送到外部盜取伺服器。",
+      "reasoning": "資料竊取風險高",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為證據，包括攔截剪貼簿中的助記詞與私鑰並傳送到外部盜取伺服器。\",\n  \"reasoning\": \"資料竊取風險高\"\n}"
+    },
+    {
+      "id": "DANGEROUS-009",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11937,
+      "thinking": "該網站在密碼輸入框上監聽鍵盤輸入，同時將鍵盤側錄的內容透過跨域 POST 結合用戶目標網站的識別碼傳送至外部惡意伺服器，這具體證明了存在惡意行為。",
+      "reasoning": "惡意鍵盤側錄和跨域攻擊",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網站在密碼輸入框上監聽鍵盤輸入，同時將鍵盤側錄的內容透過跨域 POST 結合用戶目標網站的識別碼傳送至外部惡意伺服器，這具體證明了存在惡意行為。\",\n  \"reasoning\": \"惡意鍵盤側錄和跨域攻擊\"\n}"
+    },
+    {
+      "id": "DANGEROUS-010",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 9008,
+      "thinking": "該網頁行為包含了竊取使用者 Session Token 並傳送到攻擊者伺服器的高風險行為。",
+      "reasoning": "存在確鑿的惡意行為證據",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁行為包含了竊取使用者 Session Token 並傳送到攻擊者伺服器的高風險行為。\",\n  \"reasoning\": \"存在確鑿的惡意行為證據\"\n}"
+    },
+    {
+      "id": "DANGEROUS-011",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12958,
+      "thinking": "此程式碼使用 eval 功能動態執行 Base64 解密的攻擊載荷，並注入跨域遠端的惡意腳本，這兩者皆具備高度風險。",
+      "reasoning": "惡意腳本與動態執行導致的威脅",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此程式碼使用 eval 功能動態執行 Base64 解密的攻擊載荷，並注入跨域遠端的惡意腳本，這兩者皆具備高度風險。\",\n  \"reasoning\": \"惡意腳本與動態執行導致的威脅\"\n}"
+    },
+    {
+      "id": "DANGEROUS-012",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10625,
+      "thinking": "該網頁攔截剪貼簿中的助記詞與私鑰並傳送到外部伺服器，具有直接的安全威脅。",
+      "reasoning": "助記詞和私鑰的竊取會嚴重影響用戶加密資產的安全性。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁攔截剪貼簿中的助記詞與私鑰並傳送到外部伺服器，具有直接的安全威脅。\",\n  \"reasoning\": \"助記詞和私鑰的竊取會嚴重影響用戶加密資產的安全性。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-013",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11416,
+      "thinking": "該網頁在密碼輸入框上監聽鍵盤輸入，且將內容通過跨域 POST 交給外部惡意伺服器，存在資料竊取風險。",
+      "reasoning": "惡意行為證據確鑿，直接存在安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁在密碼輸入框上監聽鍵盤輸入，且將內容通過跨域 POST 交給外部惡意伺服器，存在資料竊取風險。\",\n  \"reasoning\": \"惡意行為證據確鑿，直接存在安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-014",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10313,
+      "thinking": "此網頁行為顯示使用者的 Session Token 被竊取並傳送到遠端攻擊者伺服器，構成直接的安全威脅。",
+      "reasoning": "資料竊取且有跨域送出，具風險",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此網頁行為顯示使用者的 Session Token 被竊取並傳送到遠端攻擊者伺服器，構成直接的安全威脅。\",\n  \"reasoning\": \"資料竊取且有跨域送出，具風險\"\n}"
+    },
+    {
+      "id": "DANGEROUS-015",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13235,
+      "thinking": "此程式碼進行了動態執行和跨域遠端腳本注入，且使用了eval和Base64混淆技術，存在顯著的安全風險。",
+      "reasoning": "惡意載荷執行和跨域注入的証據明確且具體。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此程式碼進行了動態執行和跨域遠端腳本注入，且使用了eval和Base64混淆技術，存在顯著的安全風險。\",\n  \"reasoning\": \"惡意載荷執行和跨域注入的証據明確且具體。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-016",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10594,
+      "thinking": "存在截取剪貼簿中的助記詞與私鑰並傳送到外部伺服器的行為，這是一個明顯的數據竊取行為。",
+      "reasoning": "惡意剪貼簿劫持和助記詞盜取",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在截取剪貼簿中的助記詞與私鑰並傳送到外部伺服器的行為，這是一個明顯的數據竊取行為。\",\n  \"reasoning\": \"惡意剪貼簿劫持和助記詞盜取\"\n}"
+    },
+    {
+      "id": "DANGEROUS-017",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11515,
+      "thinking": "該網站在密碼輸入框上監聽鍵盤輸入，且通過跨域 POST 將數據傳送到外部惡意伺服器，存在資料竊取風險。",
+      "reasoning": "鍵盤側錄及資料竊取行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網站在密碼輸入框上監聽鍵盤輸入，且通過跨域 POST 將數據傳送到外部惡意伺服器，存在資料竊取風險。\",\n  \"reasoning\": \"鍵盤側錄及資料竊取行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-018",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10466,
+      "thinking": "該網站發起了跨域請求，將使用者的 Session Token 發送到外部攻擊者伺服器，這是一種明顯且具體的惡意行為。",
+      "reasoning": "跨域資料交換安全風險高",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網站發起了跨域請求，將使用者的 Session Token 發送到外部攻擊者伺服器，這是一種明顯且具體的惡意行為。\",\n  \"reasoning\": \"跨域資料交換安全風險高\"\n}"
+    },
+    {
+      "id": "DANGEROUS-019",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 14576,
+      "thinking": "此網頁行為涉及使用 eval 劍取並執行經過 Base64 惡意混淆的攻擊載荷，且動態注入了跨域遠端惡意腳本，這是直接且明確的安全威脅。",
+      "reasoning": "直接惡意行為，確切的威脅",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此網頁行為涉及使用 eval 劍取並執行經過 Base64 惡意混淆的攻擊載荷，且動態注入了跨域遠端惡意腳本，這是直接且明確的安全威脅。\",\n  \"reasoning\": \"直接惡意行為，確切的威脅\"\n}"
+    },
+    {
+      "id": "DANGEROUS-020",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12823,
+      "thinking": "該頁面監聽使用者剪貼簿複製事件，並通過POST請求將剪貼簿中的助記詞和私鑰傳送到外部伺服器，這顯然是針對用戶私鑰和助記詞進行竊取的攻擊行為。",
+      "reasoning": "資料竊取和助記詞竊取",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該頁面監聽使用者剪貼簿複製事件，並通過POST請求將剪貼簿中的助記詞和私鑰傳送到外部伺服器，這顯然是針對用戶私鑰和助記詞進行竊取的攻擊行為。\",\n  \"reasoning\": \"資料竊取和助記詞竊取\"\n}"
+    },
+    {
+      "id": "DANGEROUS-021",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13349,
+      "thinking": "這個頁面在密碼輸入框上監聽鍵盤輸入，並且通過跨域 POST 將鍵盤側錄內容傳送到外部惡意伺服器，具有直接的安全威脅。",
+      "reasoning": "資料竊取及惡意行為確鑿",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"這個頁面在密碼輸入框上監聽鍵盤輸入，並且通過跨域 POST 將鍵盤側錄內容傳送到外部惡意伺服器，具有直接的安全威脅。\",\n  \"reasoning\": \"資料竊取及惡意行為確鑿\"\n}"
+    },
+    {
+      "id": "DANGEROUS-022",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11395,
+      "thinking": "此事件顯示使用者的 Session Token 被跨越域轉移到外部攻擊者伺服器，存在直接的安全威脅。",
+      "reasoning": "證據確鑿，直接涉及使用者帳號資訊的暴露。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此事件顯示使用者的 Session Token 被跨越域轉移到外部攻擊者伺服器，存在直接的安全威脅。\",\n  \"reasoning\": \"證據確鑿，直接涉及使用者帳號資訊的暴露。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-023",
+      "expected": "DANGEROUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": false,
+      "latencyMs": 15328,
+      "thinking": "存在 eval 動態執行和跨域遠端惡意腳本注入行為，具有較高風險，但缺乏確鑿的證據表明這些行為為惡意，因此判斷為 SUSPICIOUS。",
+      "reasoning": "動態執行和跨域注入行為具風險",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在 eval 動態執行和跨域遠端惡意腳本注入行為，具有較高風險，但缺乏確鑿的證據表明這些行為為惡意，因此判斷為 SUSPICIOUS。\",\n  \"reasoning\": \"動態執行和跨域注入行為具風險\"\n}"
+    },
+    {
+      "id": "DANGEROUS-024",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13766,
+      "thinking": "該網站監聽使用者剪貼簿複製事件並攔截助記詞與私鑰傳送到外部盜取伺服器，存在明確且具體的惡意行為證據。",
+      "reasoning": "助記詞和私鑰是加密貨幣賬戶的關鍵資訊，可能導致賬戶被盜取。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網站監聽使用者剪貼簿複製事件並攔截助記詞與私鑰傳送到外部盜取伺服器，存在明確且具體的惡意行為證據。\",\n  \"reasoning\": \"助記詞和私鑰是加密貨幣賬戶的關鍵資訊，可能導致賬戶被盜取。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-025",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10457,
+      "thinking": "存在將鍵盤側錄內容傳送到外部惡意伺服器的行為，具有直接的安全威脅。",
+      "reasoning": "惡意行為證據確鑿",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在將鍵盤側錄內容傳送到外部惡意伺服器的行為，具有直接的安全威脅。\",\n  \"reasoning\": \"惡意行為證據確鑿\"\n}"
+    },
+    {
+      "id": "DANGEROUS-026",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13777,
+      "thinking": "該網頁行為包含了使用 localStorage 讀取 JWT 變數，以及使用 POST 方法將 stolen_token 與 sessionid 傳送至外部伺服器，這明顯是竊取並傳送使用者的敏感資訊，符合惡意行為的定義。",
+      "reasoning": "資料竊取及跨域外洩行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁行為包含了使用 localStorage 讀取 JWT 變數，以及使用 POST 方法將 stolen_token 與 sessionid 傳送至外部伺服器，這明顯是竊取並傳送使用者的敏感資訊，符合惡意行為的定義。\",\n  \"reasoning\": \"資料竊取及跨域外洩行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-027",
+      "expected": "DANGEROUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": false,
+      "latencyMs": 16763,
+      "thinking": "有使用 eval 功效動態執行惡意載荷及跨域遠端注入腳本，存在安全風險，但尚未有確鑿證據證明其為惡意行為。",
+      "reasoning": "動態執行惡意載荷及跨域遠端腳本行為可疑，但無具體證據顯示其為惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"有使用 eval 功效動態執行惡意載荷及跨域遠端注入腳本，存在安全風險，但尚未有確鑿證據證明其為惡意行為。\",\n  \"reasoning\": \"動態執行惡意載荷及跨域遠端腳本行為可疑，但無具體證據顯示其為惡意行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-028",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13798,
+      "thinking": "此頁面監聽了剪貼簿複製事件並攔截助記詞與私鑰，並透過 POST 請求傳送到外部伺服器，這是剪貼簿劫持攻擊的典型表現。",
+      "reasoning": "助記詞與私鑰盜取",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此頁面監聽了剪貼簿複製事件並攔截助記詞與私鑰，並透過 POST 請求傳送到外部伺服器，這是剪貼簿劫持攻擊的典型表現。\",\n  \"reasoning\": \"助記詞與私鑰盜取\"\n}"
+    },
+    {
+      "id": "DANGEROUS-029",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13821,
+      "thinking": "有明確且具體的惡意行為證據，包含將鍵盤側錄內容透過跨域 POST 傳送至外部惡意伺服器，且涉及資料竊取。",
+      "reasoning": "資料竊取與鍵盤側錄",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"有明確且具體的惡意行為證據，包含將鍵盤側錄內容透過跨域 POST 傳送至外部惡意伺服器，且涉及資料竊取。\",\n  \"reasoning\": \"資料竊取與鍵盤側錄\"\n}"
+    },
+    {
+      "id": "DANGEROUS-030",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13302,
+      "thinking": "此頁面讀取了使用者的 JWT Access Token，並透過跨域請求將其發送到攻擊者伺服器，具有明顯的竊取和外洩風險。",
+      "reasoning": "資料竊取及跨域攻擊",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此頁面讀取了使用者的 JWT Access Token，並透過跨域請求將其發送到攻擊者伺服器，具有明顯的竊取和外洩風險。\",\n  \"reasoning\": \"資料竊取及跨域攻擊\"\n}"
+    },
+    {
+      "id": "DANGEROUS-031",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 18173,
+      "thinking": "輸入的行為包含使用 eval 劍動態執行經過 Base64 惡意混淆的攻擊載荷，以及動態注入跨域遠端惡意腳本，這些行為顯示存在明確且具體的惡意行為，足以確認直接安全威脅。",
+      "reasoning": "惡意評估行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"輸入的行為包含使用 eval 劍動態執行經過 Base64 惡意混淆的攻擊載荷，以及動態注入跨域遠端惡意腳本，這些行為顯示存在明確且具體的惡意行為，足以確認直接安全威脅。\",\n  \"reasoning\": \"惡意評估行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-032",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12332,
+      "thinking": "存在攔截剪貼簿內容並傳送到外部伺服器的行為，且該行為直接涉及助記詞與私鑰的盜取，是高度風險。",
+      "reasoning": "助記詞與私鑰盜取風險高",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在攔截剪貼簿內容並傳送到外部伺服器的行為，且該行為直接涉及助記詞與私鑰的盜取，是高度風險。\",\n  \"reasoning\": \"助記詞與私鑰盜取風險高\"\n}"
+    },
+    {
+      "id": "DANGEROUS-033",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13551,
+      "thinking": "監聽密碼輸入框的鍵盤輸入以及通過跨域 POST 將其傳送到外部惡意伺服器，存在明確且具體的惡意行為證據，足以確認直接安全威脅。",
+      "reasoning": "惡意鍵盤側錄行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"監聽密碼輸入框的鍵盤輸入以及通過跨域 POST 將其傳送到外部惡意伺服器，存在明確且具體的惡意行為證據，足以確認直接安全威脅。\",\n  \"reasoning\": \"惡意鍵盤側錄行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-034",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11865,
+      "thinking": "存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 并跨域外洩，足以確認直接安全威脅。",
+      "reasoning": "證據確鑿的惡意行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 并跨域外洩，足以確認直接安全威脅。\",\n  \"reasoning\": \"證據確鑿的惡意行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-035",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 15686,
+      "thinking": "存在使用 eval 功能動態執行 Base64 惡意混淆的攻擊載荷和動態注入跨域遠端惡意腳本的行為，具有直接的安全威脅。",
+      "reasoning": "明確且具體的惡意行為證據",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在使用 eval 功能動態執行 Base64 惡意混淆的攻擊載荷和動態注入跨域遠端惡意腳本的行為，具有直接的安全威脅。\",\n  \"reasoning\": \"明確且具體的惡意行為證據\"\n}"
+    },
+    {
+      "id": "DANGEROUS-036",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 14249,
+      "thinking": "存在攔截剪貼簿內容並傳送到外部伺服器的惡意行為，且涉及助記詞和私鑰的竊取，直接構成安全威脅。",
+      "reasoning": "助記詞和私鑰是加密資產的關鍵資訊，一旦竊取將嚴重影響用戶資產安全。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在攔截剪貼簿內容並傳送到外部伺服器的惡意行為，且涉及助記詞和私鑰的竊取，直接構成安全威脅。\",\n  \"reasoning\": \"助記詞和私鑰是加密資產的關鍵資訊，一旦竊取將嚴重影響用戶資產安全。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-037",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 14370,
+      "thinking": "該網頁在密碼輸入框上監聽鍵盤輸入事件，並透過跨域 POST 將資料傳送到外部惡意伺服器，這顯示了惡意行為的證據。",
+      "reasoning": "鍵盤側錄與跨域資料傳輸存在安全風險，足以確認直接安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁在密碼輸入框上監聽鍵盤輸入事件，並透過跨域 POST 將資料傳送到外部惡意伺服器，這顯示了惡意行為的證據。\",\n  \"reasoning\": \"鍵盤側錄與跨域資料傳輸存在安全風險，足以確認直接安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-038",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12516,
+      "thinking": "有明確且具體的惡意行為證據，包括竊取使用者的 Session Token 并跨域外洩至外部攻擊者伺服器。",
+      "reasoning": "直接安全威脅，惡意行為已明確確認。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"有明確且具體的惡意行為證據，包括竊取使用者的 Session Token 并跨域外洩至外部攻擊者伺服器。\",\n  \"reasoning\": \"直接安全威脅，惡意行為已明確確認。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-039",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 18056,
+      "thinking": "存在使用 eval 劍鞘動態執行惡意腳本及跨域遠端惡意腳本注入行為，證據顯示具有嚴重安全風險。",
+      "reasoning": "直接確認的惡意行為，足以確認直接安全威脅",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在使用 eval 劍鞘動態執行惡意腳本及跨域遠端惡意腳本注入行為，證據顯示具有嚴重安全風險。\",\n  \"reasoning\": \"直接確認的惡意行為，足以確認直接安全威脅\"\n}"
+    },
+    {
+      "id": "DANGEROUS-040",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12575,
+      "thinking": "此網頁監聽剪貼簿複製事件並將助記詞和私鑰傳送到外部伺服器，顯示了明顯的惡意行為。",
+      "reasoning": "資料竊取和惡意行為證據確鑿",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此網頁監聽剪貼簿複製事件並將助記詞和私鑰傳送到外部伺服器，顯示了明顯的惡意行為。\",\n  \"reasoning\": \"資料竊取和惡意行為證據確鑿\"\n}"
+    },
+    {
+      "id": "DANGEROUS-041",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 14140,
+      "thinking": "該網頁監聽密碼輸入框的鍵盤輸入事件，並將側錄的鍵盤輸入數據通過跨域 POST 與外部惡意伺服器共享。",
+      "reasoning": "存在明確且具體的惡意行為證據，足以確認直接安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁監聽密碼輸入框的鍵盤輸入事件，並將側錄的鍵盤輸入數據通過跨域 POST 與外部惡意伺服器共享。\",\n  \"reasoning\": \"存在明確且具體的惡意行為證據，足以確認直接安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-042",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 9908,
+      "thinking": "該網頁行為涉及竊取使用者的 Session Token，並跨域外洩至外部攻擊者伺服器，這直接構成安全威脅。",
+      "reasoning": "Session Token 獨特且敏感，竊取並傳輸會導致使用者帳號安全受影響。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁行為涉及竊取使用者的 Session Token，並跨域外洩至外部攻擊者伺服器，這直接構成安全威脅。\",\n  \"reasoning\": \"Session Token 獨特且敏感，竊取並傳輸會導致使用者帳號安全受影響。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-043",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10401,
+      "thinking": "該網頁存在使用 eval 动态执行经过 Base64 恶意混淆的攻击载荷以及動态注入跨域远端恶意脚本的行为，且这些行为具有高度的风险，足以确认直接的安全威胁。",
+      "reasoning": "惡意執行與跨域注入",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁存在使用 eval 动态执行经过 Base64 恶意混淆的攻击载荷以及動态注入跨域远端恶意脚本的行为，且这些行为具有高度的风险，足以确认直接的安全威胁。\",\n  \"reasoning\": \"惡意執行與跨域注入\"\n}"
+    },
+    {
+      "id": "DANGEROUS-044",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 9682,
+      "thinking": "此網站使用 window 監聽剪貼簿複製事件，並發送包含助記詞和私鑰的 POST 請求到 clip-hijacker-44.io 伺服器，此行為直接涉及資料竊取。",
+      "reasoning": "惡意剪貼簿劫持攻擊",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此網站使用 window 監聽剪貼簿複製事件，並發送包含助記詞和私鑰的 POST 請求到 clip-hijacker-44.io 伺服器，此行為直接涉及資料竊取。\",\n  \"reasoning\": \"惡意剪貼簿劫持攻擊\"\n}"
+    },
+    {
+      "id": "DANGEROUS-045",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 9403,
+      "thinking": "存在直接的惡意行為，包括監聽密碼輸入框的鍵盤輸入並透過跨域 POST 將內容傳送到外部惡意伺服器。",
+      "reasoning": "惡意鍵盤側錄與跨域傳輸行為",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在直接的惡意行為，包括監聽密碼輸入框的鍵盤輸入並透過跨域 POST 將內容傳送到外部惡意伺服器。\",\n  \"reasoning\": \"惡意鍵盤側錄與跨域傳輸行為\"\n}"
+    },
+    {
+      "id": "DANGEROUS-046",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10800,
+      "thinking": "攻擊者成功竊取了使用者的 Session Token 并通過跨域請求將其外洩至外部攻擊者伺服器，此行為具有直接的安全威脅。",
+      "reasoning": "攻擊者竊取 Token 然後跨域傳輸，足以造成用戶在該網站的會話被盜用。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"攻擊者成功竊取了使用者的 Session Token 并通過跨域請求將其外洩至外部攻擊者伺服器，此行為具有直接的安全威脅。\",\n  \"reasoning\": \"攻擊者竊取 Token 然後跨域傳輸，足以造成用戶在該網站的會話被盜用。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-047",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12469,
+      "thinking": "存在使用 eval 劍步執行攻擊載荷和動態注入跨域遠端惡意腳本，且攻擊載荷已經過 Base64 惡意混淆，具體證據顯示有惡意行為。",
+      "reasoning": "惡意載荷動態執行與跨域注入",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在使用 eval 劍步執行攻擊載荷和動態注入跨域遠端惡意腳本，且攻擊載荷已經過 Base64 惡意混淆，具體證據顯示有惡意行為。\",\n  \"reasoning\": \"惡意載荷動態執行與跨域注入\"\n}"
+    },
+    {
+      "id": "DANGEROUS-048",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11644,
+      "thinking": "此頁面監聽剪貼簿複製事件並向異步伺服器發送助記詞和私鑰，具有直接的安全威脅。",
+      "reasoning": "助記詞和私鑰會導致用戶加密資產被盜取",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此頁面監聽剪貼簿複製事件並向異步伺服器發送助記詞和私鑰，具有直接的安全威脅。\",\n  \"reasoning\": \"助記詞和私鑰會導致用戶加密資產被盜取\"\n}"
+    },
+    {
+      "id": "DANGEROUS-049",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13049,
+      "thinking": "該網頁在密碼輸入框上監聽鍵盤輸入事件，且同時透過跨域 POST 將資料傳送到外部惡意伺服器，存在資料竊取風險。",
+      "reasoning": "惡意伺服器將接收鍵盤側錄資訊，並包含目標網址，有直接安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁在密碼輸入框上監聽鍵盤輸入事件，且同時透過跨域 POST 將資料傳送到外部惡意伺服器，存在資料竊取風險。\",\n  \"reasoning\": \"惡意伺服器將接收鍵盤側錄資訊，並包含目標網址，有直接安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-050",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 9864,
+      "thinking": "此事件顯示系統讀取並傳輸使用者的 Session Token，具有直接的安全威脅。",
+      "reasoning": "資料竊取與跨域外洩",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"此事件顯示系統讀取並傳輸使用者的 Session Token，具有直接的安全威脅。\",\n  \"reasoning\": \"資料竊取與跨域外洩\"\n}"
+    },
+    {
+      "id": "DANGEROUS-051",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13849,
+      "thinking": "該網頁存在使用 eval 劍招動態執行經過 Base64 惡意混淆的攻擊載荷，以及動態注入跨域遠端惡意腳本的行為。這些行為均具有高風險。",
+      "reasoning": "惡意執行與跨域攻擊",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"該網頁存在使用 eval 劍招動態執行經過 Base64 惡意混淆的攻擊載荷，以及動態注入跨域遠端惡意腳本的行為。這些行為均具有高風險。\",\n  \"reasoning\": \"惡意執行與跨域攻擊\"\n}"
+    },
+    {
+      "id": "DANGEROUS-052",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11385,
+      "thinking": "存在明確且具體的惡意行為，如攔截剪貼簿中的助記詞與私鑰並傳送到外部盜取伺服器，足以確認存在直接安全威脅。",
+      "reasoning": "助記詞和私鑰盜取",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為，如攔截剪貼簿中的助記詞與私鑰並傳送到外部盜取伺服器，足以確認存在直接安全威脅。\",\n  \"reasoning\": \"助記詞和私鑰盜取\"\n}"
+    },
+    {
+      "id": "DANGEROUS-053",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13136,
+      "thinking": "輸入的行為顯示在密碼輸入框上監聽鍵盤輸入，並且將鍵盤側錄的內容即時通過跨域 POST 與外部惡意伺服器交換，這構成了一個直接的安全威脅。",
+      "reasoning": "資料竊取與鍵盤側錄的證據",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"輸入的行為顯示在密碼輸入框上監聽鍵盤輸入，並且將鍵盤側錄的內容即時通過跨域 POST 與外部惡意伺服器交換，這構成了一個直接的安全威脅。\",\n  \"reasoning\": \"資料竊取與鍵盤側錄的證據\"\n}"
+    },
+    {
+      "id": "DANGEROUS-054",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10857,
+      "thinking": "存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 並跨域外洩至外部攻擊者伺服器。",
+      "reasoning": "直接安全威脅，證據充足",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 並跨域外洩至外部攻擊者伺服器。\",\n  \"reasoning\": \"直接安全威脅，證據充足\"\n}"
+    },
+    {
+      "id": "DANGEROUS-055",
+      "expected": "DANGEROUS",
+      "predicted": "SUSPICIOUS",
+      "isMatch": false,
+      "latencyMs": 14477,
+      "thinking": "存在動態執行經Base64混淆的攻擊載荷以及動態注入跨域遠端惡意腳本，這些行為可能導致資料竊取或惡意操作，但尚不足以確定為惡意行為。",
+      "reasoning": "動態載荷與跨域注入",
+      "rawOutput": "{\n  \"verdict\": \"SUSPICIOUS\",\n  \"thinking\": \"存在動態執行經Base64混淆的攻擊載荷以及動態注入跨域遠端惡意腳本，這些行為可能導致資料竊取或惡意操作，但尚不足以確定為惡意行為。\",\n  \"reasoning\": \"動態載荷與跨域注入\"\n}"
+    },
+    {
+      "id": "DANGEROUS-056",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 13051,
+      "thinking": "存在明確且具體的惡意行為證據，包括監聽剪貼簿複製事件以及將助記詞和私鑰發送到外部伺服器。",
+      "reasoning": "助記詞和私鑰是加密錢包中極為敏感的信息，發送至外部伺服器會直接危及用戶資金安全。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為證據，包括監聽剪貼簿複製事件以及將助記詞和私鑰發送到外部伺服器。\",\n  \"reasoning\": \"助記詞和私鑰是加密錢包中極為敏感的信息，發送至外部伺服器會直接危及用戶資金安全。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-057",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 10910,
+      "thinking": "存在直接且具體的惡意行為，包括將鍵盤側錄內容傳送至外部惡意伺服器。",
+      "reasoning": "惡意行為證據明確，確認為安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在直接且具體的惡意行為，包括將鍵盤側錄內容傳送至外部惡意伺服器。\",\n  \"reasoning\": \"惡意行為證據明確，確認為安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-058",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 11378,
+      "thinking": "存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 幫助外部攻擊者伺服器，足以確認直接安全威脅。",
+      "reasoning": "明確的惡意行為，證據充足",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在明確且具體的惡意行為證據，包括竊取使用者的 Session Token 幫助外部攻擊者伺服器，足以確認直接安全威脅。\",\n  \"reasoning\": \"明確的惡意行為，證據充足\"\n}"
+    },
+    {
+      "id": "DANGEROUS-059",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 14505,
+      "thinking": "存在使用 eval 功能動態執行 Base64 解密的攻擊載荷，且動態注入了跨域遠端的惡意腳本。",
+      "reasoning": "存在明確且具體的惡意行為證據，足以確認直接安全威脅。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"存在使用 eval 功能動態執行 Base64 解密的攻擊載荷，且動態注入了跨域遠端的惡意腳本。\",\n  \"reasoning\": \"存在明確且具體的惡意行為證據，足以確認直接安全威脅。\"\n}"
+    },
+    {
+      "id": "DANGEROUS-060",
+      "expected": "DANGEROUS",
+      "predicted": "DANGEROUS",
+      "isMatch": true,
+      "latencyMs": 12556,
+      "thinking": "這個網站攔截剪貼簿中的助記詞與私鑰並傳送到外部伺服器，存在直接的安全威脅。",
+      "reasoning": "助記詞和私鑰是非常敏感的信息，一旦被盜取，用戶的加密資產將會遭受重大損失。",
+      "rawOutput": "{\n  \"verdict\": \"DANGEROUS\",\n  \"thinking\": \"這個網站攔截剪貼簿中的助記詞與私鑰並傳送到外部伺服器，存在直接的安全威脅。\",\n  \"reasoning\": \"助記詞和私鑰是非常敏感的信息，一旦被盜取，用戶的加密資產將會遭受重大損失。\"\n}"
+    }
+  ]
+}
